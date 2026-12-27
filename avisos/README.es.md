@@ -4,7 +4,7 @@
 
 > **Solo simulación.** Monitores, personas y datos inventados. Límites de ejemplo, no clínicos. No sirve para uso clínico.
 
-Si cada cosa que pasa manda un mensaje, el personal deja de hacer caso. Aquí los datos del monitor se revisan conforme llegan, unas reglas fijas deciden a quién se llama y la IA solo redacta la nota.
+Si cada cosa que pasa manda un mensaje, el personal deja de hacer caso. Aquí los datos del monitor se revisan conforme llegan, unas reglas fijas deciden a quién se llama y un redactor simulado ocupa el lugar de la IA que escribiría la nota.
 
 ```
 npm run demo      # una noche simulada con ocho camas; escribe out/shift.json
@@ -16,14 +16,14 @@ Node.js 22.6 o más nuevo. Sin instalar nada, sin llave y sin red. Con el disco 
 |---|---|
 | Mensajes recibidos de los monitores | 11,520 |
 | Sonaría sin filtro (cada vez que un signo sale de rango o un sensor se suelta) | 44 |
-| Avisos (11 mensajes al teléfono; uno se atendió desde el tablero, con la mensajería caída) | 8 |
+| Avisos (14 mensajes al teléfono; uno se atendió desde el tablero, con la mensajería caída) | 11 |
 | Lecturas críticas sin aviso | 0 de 30 |
 
 Las cifras salen del guion de `src/scenarios.ts`. Otra noche daría otras.
 
 ## Cómo funciona
 
-- **Reglas** (`rules.json`, `src/rules.ts`). Una sola lectura crítica avisa de inmediato. Un cambio menor avisa si dura dos minutos o si se repite. Un sensor suelto llama a enfermería a los cinco minutos.
+- **Reglas** (`rules.json`, `src/rules.ts`). Una sola lectura crítica avisa de inmediato. Un cambio menor avisa si dura dos minutos o si se repite. Un sensor suelto llama a enfermería a los cinco minutos. Mientras nadie contesta, otros cambios de la misma cama no vuelven a llamar; después de contestar solo se calla el mismo signo, por un tiempo limitado, y otro que salga de rango sí avisa.
 - **IA** (`src/writer.ts`). No decide si suena, a quién se llama ni con qué prioridad. Lo crítico no la espera. Si falla, tarda más de 8 segundos o usa un número que no se le dio, sale el texto fijo de la regla.
 - **Mensaje.** Una cama y un enlace que pide sesión. Ni nombre ni valores. El segmento del paciente del mensaje HL7 nunca se lee.
 - **Bitácora** (`src/journal.ts`). Una línea por hecho, también lo que no sonó y por qué. Después de una caída, el servicio se reconstruye con ella.
@@ -34,10 +34,10 @@ Las cifras salen del guion de `src/scenarios.ts`. Otra noche daría otras.
 ```
 npm run live      # en tiempo real; abrir http://127.0.0.1:31401/board
 npm run latency   # tiempos de punta a punta en tu equipo
-npm test          # 200 pruebas, unos dos minutos
+npm test          # 203 pruebas, unos dos minutos
 ```
 
-Medido en un Apple M1 Max con otra carga y mensajería simulada (mediana / 95 %): crítico al teléfono, 21.5 / 48.5 ms; con la IA trabada, 17.4 / 32.2 ms; al tablero con la mensajería caída, 32.3 / 55.4 ms.
+Medido en un Apple M1 Max con otra carga y mensajería simulada (mediana / 95 %): crítico al teléfono, 4.4 / 5.2 ms; con la IA trabada, 4.4 / 4.7 ms; al tablero con la mensajería caída, 15.8 / 32.5 ms.
 
 Para que redacte Claude con tu propia cuenta, ver el README en inglés. En ese caso la cama, los valores y las horas salen hacia Anthropic.
 

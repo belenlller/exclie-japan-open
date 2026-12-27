@@ -61,6 +61,17 @@ test('every wrong value is named, and nothing breaks', () => {
 
 // --- formats and characters
 
+test('HL7 with and without MSH-18: the same patient, and what we write names its characters', () => {
+  const a = company('a'), named = sample('a').toString('utf8'), silent = named.replaceAll('||||||UNICODE UTF-8\r', '\r');
+  assert.ok(named.includes('|2.5||||||UNICODE UTF-8\rPID|') && !silent.includes('UNICODE'));
+  const patients = (text: string) => open(a, Buffer.from(text)).map((d) => read(a, d));
+  assert.ok(patients(silent).length > 1);
+  assert.equal(patients(silent)[0]!.data.familyName, '見本');
+  assert.deepEqual(patients(silent), patients(named));
+  const [written] = open(a, write(a, CHARGE));
+  assert.deepEqual([written!.get('MSH-12'), written!.get('MSH-18'), written!.get('FT1-8')], ['2.5', 'UNICODE UTF-8', 'リハビリ']);
+});
+
 test('dates in the way of each company, back and forth', () => {
   for (const [value, format, iso] of [['昭和36年4月12日', 'JP-ERA', '1961-04-12'], ['平成元年1月8日', 'JP-ERA', '1989-01-08'], ['令和元年5月1日', 'JP-ERA', '2019-05-01'],
     ['2027/01/05', 'YYYY/MM/DD', '2027-01-05'], ['20270105', 'YYYYMMDD', '2027-01-05'], ['2027年01月05日', 'YYYY年MM月DD日', '2027-01-05']] as const) {

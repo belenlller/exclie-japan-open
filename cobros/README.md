@@ -31,13 +31,18 @@ Client type, moment of payment and payer select one rule. Six of the 24 combinat
 It freezes the month, builds the lists in batches of 500, invoices each client once, and compares three totals: the studies at the
 price of their day, the charges, and what the service says it invoiced. If they differ by one yen, the month is not closed.
 
+This checks the close, not an outside record: the first two totals use the same price table. Invoices issued during the month were
+loaded into the simulated service beforehand. The close itself issues the 7 monthly ones.
+
 Measured on an Apple M1 Max with 32 GB, macOS, PHP 8.5.12, SQLite 3.54.1, on 2026-12-26, with other work running. Median of 9 runs
 (`recording/run.json`):
 
-| Studies | Time | Worst | Memory | Matches |
-|---|---|---|---|---|
-| 5,000 | 1.7 s | 1.9 s | 29.0 MB | to the yen |
-| 50,000 | 3.7 s | 5.2 s | 29.5 MB | to the yen |
+| Studies | Time | Worst | Memory |
+|---|---|---|---|
+| 5,000 | 1.7 s | 1.9 s | 29.0 MB |
+| 50,000 | 3.7 s | 5.2 s | 29.5 MB |
+
+Both months closed without a difference.
 
 Killed with SIGKILL after 25,000 of 50,000 studies, it resumed and gave the same result. With a cash desk charging without pause,
 26 charges were completed during the close, 0.16 s each (worst 0.49 s; 0.09 s without a close), and none was lost or repeated.

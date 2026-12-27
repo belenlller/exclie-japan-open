@@ -23,7 +23,7 @@ It needs Node.js 22.6 or newer, and PHP 8.4 or newer for the page. Nothing is in
 | With billing off, deliveries among the others | 8 |
 | Programs killed at random (`kill -9`) while sending | 240 times in 60 rounds |
 | Deliveries due in those rounds, lost, repeated | 11,460, 0, 0 |
-| Messages sent again after a cut and recognised | 56 |
+| Messages sent again after a cut and recognised | 64 |
 
 A message for three companies counts as three deliveries. The figures come from `recorded/recording.json`.
 
@@ -39,7 +39,7 @@ A message for three companies counts as three deliveries. The figures come from 
 ## Tests
 
 ```
-./run.sh test          # 22 tests of the link, and every state of the page in three languages
+./run.sh test          # 23 tests of the link, and every state of the page in three languages
 ./run.sh protections   # removes 35 protections from the code, one by one, and demands that a test notices
 ```
 

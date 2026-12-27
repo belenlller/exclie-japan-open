@@ -61,7 +61,7 @@ function covering(rules: Rules, alerts: AlertState[], level: Level, p: Param, no
     if (level === 'technical' && a.p !== p) return false;
     if (a.ackAt === null) return true;                                             // still being escalated
     if (a.ended || now - a.ackAt > rules.levels[level].remind_seconds * 1000) return false; // over, or answered long ago and still wrong
-    return level !== 'critical' || a.p === p;                                      // a NEW critical sign after the answer rings again
+    return a.p === p;                                                              // the answer was about that sign: a different one rings again, at any level
   });
 }
 

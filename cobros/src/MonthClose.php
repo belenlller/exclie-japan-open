@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Billing;
 
 /**
- * Closes a month: freeze it, build the monthly lists in small batches, invoice each client once and compare three independent
+ * Closes a month: freeze it, build the monthly lists in small batches, invoice each client once and compare three
  * totals. It can be cut at any point and run again: it goes on from the last batch saved. The cash desk keeps working meanwhile.
  */
 final readonly class MonthClose

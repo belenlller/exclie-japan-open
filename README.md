@@ -12,7 +12,7 @@ answers it with something you can run, read and change. See them working, withou
 | [datos-unidos](datos-unidos/) | A mistyped number puts an exam in somebody else's record | The scanner receives the patient's data; doubts go to a person | Node.js, Python, PHP |
 | [cobros](cobros/) | The same exam is typed again to invoice it | It is typed once, and the month end is rehearsed | PHP |
 | [mudanza](mudanza/) | A move to a new system stops halfway | It continues where it was, and every row and image is checked | Python |
-| [avisos](avisos/) | Monitors ring for everything | Fixed rules decide who is called; the AI only writes the note | Node.js |
+| [avisos](avisos/) | Monitors ring for everything | Fixed rules decide who is called; a simulated writer stands in for the AI that would write the note | Node.js |
 | [ia-sin-esperas](ia-sin-esperas/) | People wait for the AI to start answering | The documents are ready before the question, and the answer shows its source | Python |
 | [llenar-bien](llenar-bien/) | In a hurry it is easy to type something wrong or leave it blank | What is already known is there to confirm, and an unusual value is questioned at once. Not tried with people yet | Node.js, PHP |
 | [todos-conectados](todos-conectados/) | Systems from different companies do not talk to each other, and one that stops can hold up the rest | Each company keeps its system and runs a small connecting program with its own file. One that stops delays only its own messages. Tried on a single computer with invented companies | Node.js, PHP |
@@ -25,7 +25,8 @@ Each folder is independent: copy only the one you need. Each one says how to run
 
 In an invented hospital, simulated CT, MR, mammography and ultrasound machines and an image server exchange exams over real DICOM
 messages. The patients are invented and the images come from public collections. Besides a normal day, it can try four problems: the
-server stops, a patient number is mistyped, an exam is sent twice, and an unregistered machine tries to connect. The code is in the
+server stops, a patient number is mistyped, an exam is sent twice, and an unregistered machine tries to connect. Name matching
+currently works only with Latin letters. Names in kanji or kana are not compared yet. The code is in the
 [radiology repository](https://github.com/belenlller/exclierad-open/tree/main/tools/nodos-dicom).
 
 ## Who made this

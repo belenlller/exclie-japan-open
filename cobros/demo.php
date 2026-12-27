@@ -160,6 +160,7 @@ $during = array_filter($saves, fn (array $s): bool => $s[1] >= $r['start'] && $s
 $took = array_map(fn (array $s): float => ($s[1] - $s[0]) / 1e6, array_values($during));
 $next = new Billing\Clinic($file, $sim->client())->close->run('2026-12');
 $months['cash_desk'] = $result($r) + ['ms' => $r['ms'], 'charged_during' => count($during), 'typical_ms' => round($median($took)), 'longest_ms' => round(max($took)),
+    // next_month counts everything dated after the close began, and also the charges made alone, to compare, before it.
     'next_month' => $next['studies'], 'next_status' => $next['status'], 'nobody_lost' => $r['studies'] + $next['studies'] === end($sizes) + count($saves) + count($alone), 'alone_ms' => round($median($alone))];
 $sim->stop();
 $say(sprintf('  cash desk working meanwhile: close in %.0f ms (%s); %d charges during it, each takes %.0f ms, the slowest %.0f ms (%.0f ms without a close); %s + %s studies = all of them: %s', $r['ms'], $r['status'], count($during),

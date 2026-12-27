@@ -18,11 +18,11 @@ const PEOPLE: Person[] = [
   ['0010431', '架谷', '健', 'カケヤ', 'ケン', '19750930', 'M', '090-0000-0005', 'ja']];
 
 export const NATIVE: Record<string, { extension: string; one(n: number): string; file(all: string[]): Uint8Array }> = {
-  'company-a': {                                             // reception: HL7 v2
+  'company-a': {                                             // reception: HL7 v2; MSH-18 names the characters
     extension: 'hl7',
     one: (n) => {
       const [number, f, g, fk, gk, birth, sex, phone, language] = PEOPLE[(n - 1) % PEOPLE.length]!;
-      return `MSH|^~\\&|FRONT|A|||20270115090000||ADT^A04|A${pad(n)}|P|2.5\rPID|1||${number}^^^A^MR||${f}^${g}^^^^^L^I~${fk}^${gk}^^^^^L^P||${birth}|${sex}|||||${phone}||${language}\r`;
+      return `MSH|^~\\&|FRONT|A|||20270115090000||ADT^A04|A${pad(n)}|P|2.5||||||UNICODE UTF-8\rPID|1||${number}^^^A^MR||${f}^${g}^^^^^L^I~${fk}^${gk}^^^^^L^P||${birth}|${sex}|||||${phone}||${language}\r`;
     },
     file: (all) => Buffer.from(all.join('')),
   },

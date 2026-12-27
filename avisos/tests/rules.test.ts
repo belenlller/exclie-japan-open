@@ -70,6 +70,36 @@ test('answered and still wrong: it rings again. Answered and a NEW critical sign
   assert.equal(k.alerts().length, 3);
 });
 
+// The answer covers the sign that was seen, not the bed. With the earlier rule (an answer kept every sign of the bed quiet for 30 minutes) these fail.
+test('answered for one sign: a different one that goes wrong later rings in two minutes, not in thirty', async () => {
+  const k = kit(), step = (t: number, hr: number) => k.send({ bed: '01', at: T0 + t * S, spo2: t < 60 ? 97 : 88, hr, rr: 16 });
+  for (let t = 0; t <= 240; t += 20) { await step(t, 76); if (t === 240) k.service.acknowledge('A1', person('nurse-a')); }
+  for (let t = 260; t < 600; t += 20) await step(t, 76);
+  assert.deepEqual(k.alerts().map((a) => a.p), ['spo2'], 'the sign that was answered stays quiet');
+  for (let t = 600; t <= 720; t += 20) await step(t, 140);
+  assert.deepEqual(k.alerts().map((a) => [a.p, a.level, a.why, (a.openedAt - T0) / S]), [['spo2', 'warning', 'sustained', 180], ['hr', 'warning', 'sustained', 720]]);
+  k.service.acknowledge('A2', person('nurse-a'));
+  for (let t = 740; t <= 1500; t += 20) await step(t, 140);
+  assert.equal(k.alerts().length, 2, 'both answered: neither rings again yet');
+});
+
+test('nobody has answered yet: a second sign of the same bed does not add a second call', async () => {
+  const k = kit();
+  for (let t = 0; t <= 300; t += 20) await k.send({ bed: '01', at: T0 + t * S, spo2: 88, hr: t < 60 ? 76 : 140 });
+  assert.deepEqual(k.alerts().map((a) => a.p), ['spo2']);
+  k.service.acknowledge('A1', person('nurse-a'));
+  await k.send({ bed: '01', at: T0 + 320 * S, spo2: 88, hr: 140 });
+  assert.deepEqual(k.alerts().map((a) => a.p), ['spo2', 'hr'], 'once answered, the other sign is still out of range and says so');
+});
+
+test('a critical answered for one sign does not hide a lasting change in another', async () => {
+  const k = kit();
+  await k.send({ bed: '01', at: T0, spo2: 70, hr: 80 });
+  k.service.acknowledge('A1', person('nurse-a'));
+  for (let t = 20; t <= 140; t += 20) await k.send({ bed: '01', at: T0 + t * S, spo2: 97, hr: 140 });
+  assert.deepEqual(k.alerts().map((a) => [a.p, a.level]), [['spo2', 'critical'], ['hr', 'warning']]);
+});
+
 test('an old message repeated after everything is over does not ring again', async () => {
   const k = kit(), { toHl7 } = await import('../src/monitor.ts'), old = toHl7({ bed: '01', at: T0, spo2: 70 }, 'one');
   k.service.receive(old);

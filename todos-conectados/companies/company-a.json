@@ -23,7 +23,7 @@
     },
     "charge": {
       "is": { "MSH-9.1": "DFT" },
-      "fixed": { "MSH-9.2": "P03", "MSH-11": "P", "MSH-12": "2.5" },
+      "fixed": { "MSH-9.2": "P03", "MSH-11": "P", "MSH-12": "2.5", "MSH-18": "UNICODE UTF-8" },
       "id": "MSH-10",
       "fields": {
         "patient": "PID-3.1",

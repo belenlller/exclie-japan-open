@@ -12,7 +12,7 @@ lo responde con algo que se puede correr, leer y cambiar. Para verlas funcionand
 | [datos-unidos](datos-unidos/README.es.md) | Un número mal tecleado manda el estudio al expediente de otra persona | El equipo recibe los datos del paciente; las dudas las resuelve una persona | Node.js, Python, PHP |
 | [cobros](cobros/README.es.md) | El mismo estudio se vuelve a teclear para cobrarlo | Se captura una vez y el cierre de mes se ensaya | PHP |
 | [mudanza](mudanza/README.es.md) | El cambio a un sistema nuevo se corta a la mitad | Continúa donde iba, y se comprueba cada renglón y cada imagen | Python |
-| [avisos](avisos/README.es.md) | Los monitores suenan por todo | Reglas fijas deciden a quién llamar; la IA solo redacta la nota | Node.js |
+| [avisos](avisos/README.es.md) | Los monitores suenan por todo | Reglas fijas deciden a quién llamar; un redactor simulado ocupa el lugar de la IA que escribiría la nota | Node.js |
 | [ia-sin-esperas](ia-sin-esperas/README.es.md) | La gente espera a que la IA empiece a contestar | Los documentos están listos antes de la pregunta, y la respuesta enseña de dónde salió | Python |
 | [llenar-bien](llenar-bien/README.es.md) | Con prisa es fácil teclear un dato equivocado o dejarlo vacío | Lo que ya se sabe aparece para confirmarlo, y un valor raro se pregunta al momento. Todavía no se prueba con personas | Node.js, PHP |
 | [todos-conectados](todos-conectados/README.es.md) | Los sistemas de empresas distintas no se entienden, y uno que se detiene puede frenar a los demás | Cada empresa conserva su sistema y corre un programa pequeño con su propio archivo. La que se detiene solo retrasa sus mensajes. Probado en una sola computadora con empresas inventadas | Node.js, PHP |
@@ -26,7 +26,8 @@ Cada carpeta es independiente: copia solo la que necesites. Cada una dice cómo 
 En un hospital inventado, equipos simulados de tomografía, resonancia, mastografía y ultrasonido y un servidor de imágenes se mandan
 estudios con mensajes DICOM reales. Los pacientes son inventados y las imágenes vienen de colecciones públicas. Además de un día
 normal, se pueden probar cuatro problemas: el servidor se detiene, un número de paciente se teclea mal, un estudio se manda dos veces
-y un equipo sin registrar intenta conectarse. El código está en el
+y un equipo sin registrar intenta conectarse. Por ahora solo se comparan nombres en letras latinas. Los nombres en kanji o kana
+todavía no se comparan. El código está en el
 [repositorio de radiología](https://github.com/belenlller/exclierad-open/tree/main/tools/nodos-dicom).
 
 ## Quién lo hizo

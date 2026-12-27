@@ -23,7 +23,7 @@ Pide Node.js 22.6 o más nuevo, y PHP 8.4 o más nuevo para la página. No insta
 | Con cobros apagado, entregas entre las demás | 8 |
 | Programas cortados al azar (`kill -9`) mientras enviaban | 240 veces en 60 rondas |
 | Entregas esperadas en esas rondas, perdidas, repetidas | 11,460, 0, 0 |
-| Mensajes enviados otra vez tras un corte y reconocidos | 56 |
+| Mensajes enviados otra vez tras un corte y reconocidos | 64 |
 
 Un mensaje para tres empresas cuenta como tres entregas. Las cifras salen de `recorded/recording.json`.
 
@@ -39,7 +39,7 @@ Un mensaje para tres empresas cuenta como tres entregas. Las cifras salen de `re
 ## Pruebas
 
 ```
-./run.sh test          # 22 pruebas del enlace y todos los estados de la página en tres idiomas
+./run.sh test          # 23 pruebas del enlace y todos los estados de la página en tres idiomas
 ./run.sh protections   # quita 35 protecciones del código, una por una, y exige que una prueba lo note
 ```
 
