@@ -9,6 +9,8 @@ if (root) {
   const mine = { role: 'tech', compare: true, noOrder: false, tries: { tech: 0, doctor: 0 }, last: { tech: {}, doctor: {} }, best: { tech: {}, doctor: {} } };
 
   const say = (text, values = {}) => text.replace(/\{(\w+)\}/g, (_, k) => values[k] ?? '');
+  /** `condition && element` leaves false or undefined behind, and the browser would write it as a word. */
+  const present = (children) => children.flat().filter((c) => c !== null && c !== undefined && c !== false);
   /** Small element maker. Text always goes in as text, never as HTML. */
   function h(tag, props = {}, ...children) {
     const el = document.createElement(tag);
@@ -16,7 +18,7 @@ if (root) {
       if (v === undefined || v === false || v === null) continue;
       if (k.startsWith('on')) el.addEventListener(k.slice(2), v); else el.setAttribute(k, v === true ? '' : v);
     }
-    el.append(...children.flat().filter((c) => c !== null && c !== undefined && c !== false));
+    el.append(...present(children));
     return el;
   }
   const button = (text, onclick, kind = 'boton', props = {}) => h('button', { type: 'button', class: kind, onclick, ...props }, text);
@@ -38,7 +40,7 @@ if (root) {
   const measureNotice = () => document.documentElement.style.setProperty('--franja', `${notice.offsetHeight}px`);
   if (notice) { measureNotice(); new ResizeObserver(measureNotice).observe(notice); }
 
-  function show(...content) { stage.replaceChildren(...content); }
+  function show(...content) { stage.replaceChildren(...present(content)); }
   function focus(el, block = matchMedia('(max-width: 760px)').matches ? 'start' : 'nearest') { if (!el) return; if (!el.matches('button, input, textarea, select')) el.tabIndex = -1; el.focus({ preventScroll: true }); stage.style.setProperty('--tablero', `${stage.querySelector('.lb-tablero')?.offsetHeight ?? 0}px`); (el.closest('[data-step]') ?? el).scrollIntoView({ block, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
 
   // ---- Start -------------------------------------------------------------------------------------------------------------------

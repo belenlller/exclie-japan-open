@@ -31,6 +31,7 @@ async function open(l, { q = '', width = 1280, dark = false, still = true } = {}
   assert.equal(r.status(), 200);
 }
 async function shot(name) {
+  await noLeaks(name);
   await wait(60);
   const wide = await page.evaluate(() => {
     const w = document.documentElement.clientWidth;
@@ -55,7 +56,36 @@ async function usual(role, c, close = true) {
   if (close) await click('[data-close]');
 }
 
+/** Values that only a programming mistake puts in front of a person. */
+const noLeaks = async (where) => assert.doesNotMatch(await page.$eval('.lb', (e) => e.innerText), /undefined|false|null|NaN|\[object|\{\w+\}/, where);
+/** The new screen from start to end, whatever the steps are. */
+async function assisted(role, c) {
+  await click(`[data-role="${role}"]`); await click('[data-start="new"]');
+  for (let i = 0; i < 40 && !await page.$('form[data-complete]'); i++) {
+    if (await page.$(`[data-value="${c.truth.birth}"]`)) { await click(`[data-value="${c.truth.birth}"]`); continue; }
+    const next = await page.evaluate(() => {
+      for (const step of document.querySelectorAll('[data-step]')) {
+        if (document.querySelector(`[data-todo="${step.dataset.step}"]`).hasAttribute('data-gone')) continue;
+        const input = [...step.querySelectorAll('input, textarea')].find((e) => !e.value);
+        if (input) return input.id;
+        const group = [...step.querySelectorAll('[data-choice]')].find((e) => ![...step.querySelectorAll(`[data-choice="${e.dataset.choice}"]`)].some((x) => x.getAttribute('aria-pressed') === 'true' || x.getAttribute('aria-checked') === 'true'));
+        const b = group ?? step.querySelector('button.boton'); if (b) { b.click(); return null; }
+      }
+    });
+    if (next) { await page.type(`#${next}`, c.truth[next.slice(3)]); await page.keyboard.press('Enter'); }
+  }
+  assert.ok(await page.$('form[data-complete]'), `${role}: the new screen did not reach the end`);
+  await noLeaks(`${role}, before closing`); await click('[data-close]');
+}
+
 try {
+  // Each screen as the first try, when there is nothing to compare with yet, and then the other one.
+  for (const l of ['ja', 'en', 'es']) for (const role of ['tech', 'doctor']) {
+    const c = load(role, 0, l);
+    await open(l); await noLeaks(`${l} ${role}, start`); await usual(role, c); await noLeaks(`${l} ${role}, usual first`);
+    await open(l); await assisted(role, c); await noLeaks(`${l} ${role}, new first`);
+  }
+
   // The same work as the script, and the same count: characters, choices, blanks and what does not match.
   for (const l of ['es', 'ja']) for (const role of ['tech', 'doctor']) {
     await open(l);
