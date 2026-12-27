@@ -23,6 +23,16 @@
 
 ![7つのデモ](screenshots/indice-ja.png)
 
+## 動画で見る
+
+[日本の企業や公的機関の公開記事を読んで、提案を形にしました（13分）](https://youtu.be/m_-XPOHfBLo)
+
+日本の企業や公的機関が公開している課題と、それをもとにした六つの提案を、AIアバターがご紹介します。デモのデータは架空のものです。登場する企業や団体は、エクスクリエの顧客ではなく、取引や提携の関係もありません。この動画のアバター、アニメーション、音声は、AIで生成しています。
+
+[datos-unidos 6:58](https://youtu.be/m_-XPOHfBLo?t=418) · [cobros 7:31](https://youtu.be/m_-XPOHfBLo?t=451) · [mudanza 7:48](https://youtu.be/m_-XPOHfBLo?t=468) · [avisos 8:04](https://youtu.be/m_-XPOHfBLo?t=484) · [ia-sin-esperas 8:26](https://youtu.be/m_-XPOHfBLo?t=506) · [llenar-bien 8:52](https://youtu.be/m_-XPOHfBLo?t=532) · [todos-conectados 9:16](https://youtu.be/m_-XPOHfBLo?t=556)
+
+[開発者の自己紹介（90秒）](https://youtu.be/TRpV-c-1soM)・[開発者のプロフィール](https://exclie.com/jp/gustavo/)
+
 ## 模擬病院
 
 架空の病院を舞台に、CT、MR、マンモグラフィ、超音波の模擬装置と画像サーバーが、架空の患者情報と公開されている画像を実際のDICOM通信でやり取りします。

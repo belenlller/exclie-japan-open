@@ -21,6 +21,16 @@ Each folder is independent: copy only the one you need. Each one says how to run
 
 ![The seven demonstrations](screenshots/indice-en.png)
 
+## Video
+
+[I read what companies and public bodies in Japan have published, and turned it into proposals](https://youtu.be/m_-XPOHfBLo) (13 min, in Japanese).
+The demo data is fictitious. The organisations mentioned are not Exclie customers, and there is no business relationship or
+partnership with them. The avatar, the animation and the voice were generated with AI.
+
+[datos-unidos 6:58](https://youtu.be/m_-XPOHfBLo?t=418) · [cobros 7:31](https://youtu.be/m_-XPOHfBLo?t=451) · [mudanza 7:48](https://youtu.be/m_-XPOHfBLo?t=468) · [avisos 8:04](https://youtu.be/m_-XPOHfBLo?t=484) · [ia-sin-esperas 8:26](https://youtu.be/m_-XPOHfBLo?t=506) · [llenar-bien 8:52](https://youtu.be/m_-XPOHfBLo?t=532) · [todos-conectados 9:16](https://youtu.be/m_-XPOHfBLo?t=556)
+
+[The developer introduces himself](https://youtu.be/TRpV-c-1soM) (90 seconds, in Japanese) · [About the developer](https://exclie.com/gustavo) (in Spanish)
+
 ## A simulated hospital
 
 In an invented hospital, simulated CT, MR, mammography and ultrasound machines and an image server exchange exams over real DICOM

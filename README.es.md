@@ -21,6 +21,16 @@ Cada carpeta es independiente: copia solo la que necesites. Cada una dice cómo 
 
 ![Las siete demostraciones](screenshots/indice-es.png)
 
+## Video
+
+[Leí lo que han publicado empresas y organismos públicos de Japón y lo convertí en propuestas](https://youtu.be/m_-XPOHfBLo) (13 min, en japonés).
+Los datos de la demo son ficticios. Las empresas y organismos que aparecen no son clientes de Exclie, ni hay con ellos relación
+comercial o alianza. El avatar, la animación y la voz se generaron con IA.
+
+[datos-unidos 6:58](https://youtu.be/m_-XPOHfBLo?t=418) · [cobros 7:31](https://youtu.be/m_-XPOHfBLo?t=451) · [mudanza 7:48](https://youtu.be/m_-XPOHfBLo?t=468) · [avisos 8:04](https://youtu.be/m_-XPOHfBLo?t=484) · [ia-sin-esperas 8:26](https://youtu.be/m_-XPOHfBLo?t=506) · [llenar-bien 8:52](https://youtu.be/m_-XPOHfBLo?t=532) · [todos-conectados 9:16](https://youtu.be/m_-XPOHfBLo?t=556)
+
+[El desarrollador se presenta](https://youtu.be/TRpV-c-1soM) (90 segundos, en japonés) · [Sobre el desarrollador](https://exclie.com/gustavo)
+
 ## Un hospital simulado
 
 En un hospital inventado, equipos simulados de tomografía, resonancia, mastografía y ultrasonido y un servidor de imágenes se mandan
