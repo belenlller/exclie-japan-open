@@ -41,7 +41,7 @@ monitor ──HL7 v2 / MLLP──▶ rules.ts ──▶ journal ──▶ phone 
 ```
 npm run live      # real time; open http://127.0.0.1:31401/board
 npm run latency   # end-to-end times on your machine; writes out/latency.json
-npm test          # 203 tests, about two minutes
+npm test          # 203 tests, one or two minutes
 npm install && npm run typecheck
 ```
 

@@ -2,7 +2,7 @@
 
 /*
  * php demo.php [--quick]: tells the whole story against the simulated service, measures the month end on THIS computer and
- * writes recording/run.json, which is what the web page shows. --quick skips the larger months and records nothing.
+ * writes run/run.json. With --record it writes recording/run.json, which is what the web page shows. --quick skips the larger months and records nothing.
  */
 
 declare(strict_types=1);
@@ -171,6 +171,9 @@ $where = ['computer' => $mac ? trim((string) shell_exec('sysctl -n machdep.cpu.b
     'system' => PHP_OS_FAMILY, 'php' => PHP_VERSION, 'sqlite' => $c->db->value('SELECT sqlite_version()'), 'load' => round(sys_getloadavg()[0], 1), 'date' => date('Y-m-d')];
 $say("\n  Measured on ".implode(', ', array_map(fn ($k, $v) => "{$k} {$v}", array_keys($where), $where)).'. Other computers will give other numbers.');
 if (! $quick) {
-    file_put_contents(__DIR__.'/recording/run.json', json_encode(['measured_on' => $where, 'table' => DecisionTable::load()->table, 'capture' => $story, 'months' => $months], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)."\n");
-    $say('  Recorded in recording/run.json');
+    // The published recording (recording/run.json) only changes with --record.
+    $to = in_array('--record', $argv, true) ? 'recording' : 'run';
+    @mkdir(__DIR__.'/'.$to);
+    file_put_contents(__DIR__."/{$to}/run.json", json_encode(['measured_on' => $where, 'table' => DecisionTable::load()->table, 'capture' => $story, 'months' => $months], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)."\n");
+    $say("  Recorded in {$to}/run.json");
 }
