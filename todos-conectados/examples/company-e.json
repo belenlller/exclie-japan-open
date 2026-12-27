@@ -1,0 +1,34 @@
+{
+  "company": "company-e",
+  "contract": "1.1",
+  "format": "json",
+  "charset": "utf-8",
+  "sends": ["charge"],
+  "receives": ["patient"],
+  "kinds": {
+    "patient": {
+      "is": { "種類": "患者" },
+      "id": "番号",
+      "fields": {
+        "patient": "患者.番号",
+        "familyName": "患者.姓",
+        "givenName": "患者.名",
+        "familyKana": "患者.セイ",
+        "givenKana": "患者.メイ",
+        "birthDate": { "at": "患者.生年月日", "format": "YYYY年MM月DD日" },
+        "language": "患者.言語"
+      }
+    },
+    "charge": {
+      "is": { "種類": "薬代" },
+      "id": "番号",
+      "fields": {
+        "patient": "患者.番号",
+        "date": { "at": "調剤日", "format": "YYYY年MM月DD日" },
+        "item": "薬.名称",
+        "amount": "薬.金額",
+        "payer": { "at": "支払", "codes": { "窓口": "patient", "保険": "insurer" } }
+      }
+    }
+  }
+}

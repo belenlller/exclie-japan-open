@@ -1,0 +1,11 @@
+{
+  "name": "todos-conectados",
+  "version": "1.0.0",
+  "description": "Companies that understand each other without depending on each other. Demonstration with invented data.",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=22.6" },
+  "scripts": { "typecheck": "tsc --noEmit" },
+  "devDependencies": { "@types/node": "26.6.12", "typescript": "7.1.2" }
+}

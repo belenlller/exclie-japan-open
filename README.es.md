@@ -15,10 +15,11 @@ lo responde con algo que se puede correr, leer y cambiar. Para verlas funcionand
 | [avisos](avisos/README.es.md) | Los monitores suenan por todo | Reglas fijas deciden a quién llamar; la IA solo redacta la nota | Node.js |
 | [ia-sin-esperas](ia-sin-esperas/README.es.md) | La gente espera a que la IA empiece a contestar | Los documentos están listos antes de la pregunta, y la respuesta enseña de dónde salió | Python |
 | [llenar-bien](llenar-bien/README.es.md) | Con prisa es fácil teclear un dato equivocado o dejarlo vacío | Lo que ya se sabe aparece para confirmarlo, y un valor raro se pregunta al momento. Todavía no se prueba con personas | Node.js, PHP |
+| [todos-conectados](todos-conectados/README.es.md) | Los sistemas de empresas distintas no se entienden, y uno que se detiene puede frenar a los demás | Cada empresa conserva su sistema y corre un programa pequeño con su propio archivo. La que se detiene solo retrasa sus mensajes. Probado en una sola computadora con empresas inventadas | Node.js, PHP |
 
 Cada carpeta es independiente: copia solo la que necesites. Cada una dice cómo se corre, qué se midió y qué **no** hace.
 
-![Las seis demostraciones](screenshots/indice-es.png)
+![Las siete demostraciones](screenshots/indice-es.png)
 
 ## Un hospital simulado
 

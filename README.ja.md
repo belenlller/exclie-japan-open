@@ -15,10 +15,11 @@
 | [avisos](avisos/README.ja.md) | モニタのアラームが鳴りすぎる | 誰を呼ぶかは固定のルールで決定。AIは文章の作成のみ | Node.js |
 | [ia-sin-esperas](ia-sin-esperas/README.ja.md) | AIの回答が始まるまで待たされる | 資料を質問の前に準備し、回答の根拠も表示 | Python |
 | [llenar-bien](llenar-bien/README.ja.md) | 急いで入力すると、誤りや空欄が生じやすい | わかっている情報は表示済みで、確認だけを行う。普段と違う値は、その場で確認を求める。人による検証はまだ行っていない | Node.js、PHP |
+| [todos-conectados](todos-conectados/README.ja.md) | 会社ごとにシステムが異なり、データをやり取りしにくい | 各社は今のシステムを使い続け、自社用のファイルを使う小さな接続プログラムを動かす。停止した会社があっても、遅れるのはその会社が送受信する分だけ。架空の会社を使い、1台のコンピューターで試験した | Node.js、PHP |
 
 フォルダーはそれぞれ独立しています。必要なものだけをコピーしてお使いください。各フォルダーに、実行方法、測定結果、**できないこと**を記載しています。
 
-![6つのデモ](screenshots/indice-ja.png)
+![7つのデモ](screenshots/indice-ja.png)
 
 ## 模擬病院
 

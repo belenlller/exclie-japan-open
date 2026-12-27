@@ -1,0 +1,5 @@
+{
+  "patient": { "patient": "0010427", "familyName": "見本", "givenName": "太郎", "familyKana": "ミホン", "givenKana": "タロウ", "birthDate": "1961-04-12", "sex": "male", "phone": "090-0000-0001", "language": "ja" },
+  "charge": { "patient": "0010427", "date": "2027-01-15", "item": "内服薬 7日分", "amount": 1250, "payer": "patient" },
+  "alert": { "place": "3F-05", "level": "critical", "reason": "out_of_range", "at": "2027-01-15T22:41:07+09:00" }
+}

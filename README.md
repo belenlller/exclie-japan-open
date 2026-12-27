@@ -15,10 +15,11 @@ answers it with something you can run, read and change. See them working, withou
 | [avisos](avisos/) | Monitors ring for everything | Fixed rules decide who is called; the AI only writes the note | Node.js |
 | [ia-sin-esperas](ia-sin-esperas/) | People wait for the AI to start answering | The documents are ready before the question, and the answer shows its source | Python |
 | [llenar-bien](llenar-bien/) | In a hurry it is easy to type something wrong or leave it blank | What is already known is there to confirm, and an unusual value is questioned at once. Not tried with people yet | Node.js, PHP |
+| [todos-conectados](todos-conectados/) | Systems from different companies do not talk to each other, and one that stops can hold up the rest | Each company keeps its system and runs a small connecting program with its own file. One that stops delays only its own messages. Tried on a single computer with invented companies | Node.js, PHP |
 
 Each folder is independent: copy only the one you need. Each one says how to run it, what was measured and what it does **not** do.
 
-![The six demonstrations](screenshots/indice-en.png)
+![The seven demonstrations](screenshots/indice-en.png)
 
 ## A simulated hospital
 

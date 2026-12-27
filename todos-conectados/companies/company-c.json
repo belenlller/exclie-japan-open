@@ -1,0 +1,31 @@
+{
+  "company": "company-c",
+  "contract": "1.0",
+  "format": "json",
+  "charset": "utf-8",
+  "sends": ["alert"],
+  "receives": ["patient"],
+  "kinds": {
+    "patient": {
+      "is": { "type": "person" },
+      "id": "ref",
+      "fields": {
+        "patient": "person.number",
+        "familyName": "person.name.family",
+        "givenName": "person.name.given",
+        "birthDate": { "at": "person.born", "format": "YYYY-MM-DD" },
+        "sex": { "at": "person.sex", "codes": { "m": "male", "f": "female", "o": "other", "u": "unknown" } }
+      }
+    },
+    "alert": {
+      "is": { "type": "event" },
+      "id": "ref",
+      "fields": {
+        "place": "event.bed",
+        "level": { "at": "event.priority", "codes": { "1": "critical", "2": "warning", "3": "technical" } },
+        "reason": { "at": "event.cause", "codes": { "limit": "out_of_range", "lead_off": "sensor_off", "*": "other" } },
+        "at": { "at": "event.time", "format": "YYYY-MM-DD hh:mm:ss" }
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "company": "company-a",
+  "contract": "1.1",
+  "format": "hl7v2",
+  "charset": "utf-8",
+  "sends": ["patient"],
+  "receives": ["charge"],
+  "kinds": {
+    "patient": {
+      "is": { "MSH-9.1": "ADT" },
+      "id": "MSH-10",
+      "fields": {
+        "patient": "PID-3.1",
+        "familyName": "PID-5[8=I].1",
+        "givenName": "PID-5[8=I].2",
+        "familyKana": "PID-5[8=P].1",
+        "givenKana": "PID-5[8=P].2",
+        "birthDate": { "at": "PID-7", "format": "YYYYMMDD" },
+        "sex": { "at": "PID-8", "codes": { "M": "male", "F": "female", "O": "other", "*": "unknown" } },
+        "phone": "PID-13",
+        "language": "PID-15"
+      }
+    },
+    "charge": {
+      "is": { "MSH-9.1": "DFT" },
+      "fixed": { "MSH-9.2": "P03", "MSH-11": "P", "MSH-12": "2.5" },
+      "id": "MSH-10",
+      "fields": {
+        "patient": "PID-3.1",
+        "date": { "at": "FT1-4", "format": "YYYYMMDD" },
+        "item": "FT1-8",
+        "amount": "FT1-11",
+        "payer": { "at": "FT1-18", "codes": { "SELF": "patient", "INS": "insurer", "OTH": "other" } }
+      }
+    }
+  }
+}

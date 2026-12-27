@@ -1,0 +1,35 @@
+{
+  "company": "company-b",
+  "contract": "1.0",
+  "format": "csv",
+  "charset": "shift_jis",
+  "sends": ["charge"],
+  "receives": ["patient", "charge"],
+  "kinds": {
+    "patient": {
+      "is": { "区分": "患者" },
+      "id": "伝票番号",
+      "fields": {
+        "patient": "患者番号",
+        "familyName": { "at": "氏名", "word": 1 },
+        "givenName": { "at": "氏名", "word": 2 },
+        "familyKana": { "at": "フリガナ", "word": 1 },
+        "givenKana": { "at": "フリガナ", "word": 2 },
+        "birthDate": { "at": "生年月日", "format": "JP-ERA" },
+        "sex": { "at": "性別", "codes": { "男": "male", "女": "female", "その他": "other", "不明": "unknown" } },
+        "phone": "電話番号"
+      }
+    },
+    "charge": {
+      "is": { "区分": "会計" },
+      "id": "伝票番号",
+      "fields": {
+        "patient": "患者番号",
+        "date": { "at": "日付", "format": "JP-ERA" },
+        "item": "内容",
+        "amount": "金額",
+        "payer": { "at": "負担", "codes": { "本人": "patient", "保険": "insurer", "その他": "other" } }
+      }
+    }
+  }
+}

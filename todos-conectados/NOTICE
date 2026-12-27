@@ -1,0 +1,10 @@
+todos-conectados
+Copyright 2026 Gustavo Morales
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+The name and logo "Exclie" are not part of this licence.
+
+Only for type checking while developing, not included in this repository:
+- typescript (Apache License 2.0), @types/node (MIT licence)
+
+All companies, patients, numbers, telephones, charges and alerts are invented by demo/day.ts and examples/.

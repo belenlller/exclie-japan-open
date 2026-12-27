@@ -1,0 +1,28 @@
+{
+  "version": "1.0",
+  "kinds": {
+    "patient": {
+      "patient": { "type": "text", "required": true },
+      "familyName": { "type": "text", "required": true },
+      "givenName": { "type": "text", "required": true },
+      "familyKana": { "type": "text" },
+      "givenKana": { "type": "text" },
+      "birthDate": { "type": "date", "required": true },
+      "sex": { "type": "code", "values": ["male", "female", "other", "unknown"] },
+      "phone": { "type": "text" }
+    },
+    "charge": {
+      "patient": { "type": "text", "required": true },
+      "date": { "type": "date", "required": true },
+      "item": { "type": "text", "required": true },
+      "amount": { "type": "yen", "required": true },
+      "payer": { "type": "code", "values": ["patient", "insurer", "other"], "required": true }
+    },
+    "alert": {
+      "place": { "type": "text", "required": true },
+      "level": { "type": "code", "values": ["critical", "warning", "technical"], "required": true },
+      "reason": { "type": "code", "values": ["out_of_range", "sensor_off", "device_fault", "other"], "required": true },
+      "at": { "type": "time", "required": true }
+    }
+  }
+}

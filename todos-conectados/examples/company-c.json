@@ -1,0 +1,4 @@
+[
+  { "type": "event", "ref": "C0001", "event": { "bed": "3F-05", "priority": 1, "cause": "limit", "time": "2027-01-15 09:41:07" } },
+  { "type": "event", "ref": "C0002", "event": { "bed": "3F-08", "priority": 3, "cause": "lead_off", "time": "2027-01-15 09:52:30" } }
+]

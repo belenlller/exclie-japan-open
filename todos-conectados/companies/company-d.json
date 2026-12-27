@@ -1,0 +1,43 @@
+{
+  "company": "company-d",
+  "contract": "1.0",
+  "format": "csv",
+  "charset": "utf-8",
+  "sends": ["charge"],
+  "receives": ["patient", "alert"],
+  "kinds": {
+    "patient": {
+      "is": { "record": "PATIENT" },
+      "id": "no",
+      "fields": {
+        "patient": "patient_id",
+        "familyName": "family_name",
+        "givenName": "given_name",
+        "familyKana": "family_kana",
+        "givenKana": "given_kana",
+        "birthDate": { "at": "birth", "format": "YYYY/MM/DD" }
+      }
+    },
+    "alert": {
+      "is": { "record": "ALERT" },
+      "id": "no",
+      "fields": {
+        "place": "bed",
+        "level": { "at": "level", "codes": { "RED": "critical", "YELLOW": "warning", "BLUE": "technical" } },
+        "reason": { "at": "reason", "codes": { "LIMIT": "out_of_range", "SENSOR": "sensor_off", "DEVICE": "device_fault", "OTHER": "other" } },
+        "at": { "at": "time", "format": "YYYY/MM/DD hh:mm:ss" }
+      }
+    },
+    "charge": {
+      "is": { "record": "SERVICE" },
+      "id": "no",
+      "fields": {
+        "patient": "patient_id",
+        "date": { "at": "day", "format": "YYYY/MM/DD" },
+        "item": "service",
+        "amount": "yen",
+        "payer": { "at": "paid_by", "codes": { "PT": "patient", "INS": "insurer" } }
+      }
+    }
+  }
+}
