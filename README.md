@@ -14,10 +14,11 @@ answers it with something you can run, read and change. See them working, withou
 | [mudanza](mudanza/) | A move to a new system stops halfway | It continues where it was, and every row and image is checked | Python |
 | [avisos](avisos/) | Monitors ring for everything | Fixed rules decide who is called; the AI only writes the note | Node.js |
 | [ia-sin-esperas](ia-sin-esperas/) | People wait for the AI to start answering | The documents are ready before the question, and the answer shows its source | Python |
+| [llenar-bien](llenar-bien/) | In a hurry it is easy to type something wrong or leave it blank | What is already known is there to confirm, and an unusual value is questioned at once. Not tried with people yet | Node.js, PHP |
 
 Each folder is independent: copy only the one you need. Each one says how to run it, what was measured and what it does **not** do.
 
-![The five demonstrations](screenshots/indice-en.png)
+![The six demonstrations](screenshots/indice-en.png)
 
 ## A simulated hospital
 

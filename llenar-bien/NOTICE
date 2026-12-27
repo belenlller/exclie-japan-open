@@ -1,0 +1,8 @@
+llenar-bien: getting it right the first time, without extra effort
+Copyright 2026 Gustavo Morales
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+The name and logo "Exclie" are not part of this license.
+
+The demo runs with Node.js and PHP alone. Third-party packages, installed by npm and not included here:
+- puppeteer-core (Apache-2.0) and its dependencies, only for `npm run test:browser`

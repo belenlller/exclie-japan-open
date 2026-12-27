@@ -1,0 +1,20 @@
+{
+  "name": "llenar-bien",
+  "version": "1.0.0",
+  "description": "The same data entry in two versions, the usual one and one that helps. Demonstration only, fictitious data.",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "measure": "node measure/run.js",
+    "page": "php -S 127.0.0.1:31660 -t web/public",
+    "test": "node --test tests/*.test.js && php tests/rewards_test.php",
+    "test:browser": "node tests/browser.js"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}
