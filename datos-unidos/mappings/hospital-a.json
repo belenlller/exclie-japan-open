@@ -1,0 +1,30 @@
+{
+  "system": "hospital-a",
+  "role": "registers",
+  "format": "hl7v2",
+  "charset": "utf-8",
+  "sender": "EHR-A",
+  "messageId": "MSH-10",
+  "hospital": "=A",
+  "patient": {
+    "id": "PID-3.1",
+    "kanji": { "family": "PID-5[8=I].1", "given": "PID-5[8=I].2" },
+    "kana": { "family": "PID-5[8=P].1", "given": "PID-5[8=P].2" },
+    "birthDate": { "at": "PID-7", "date": "YYYYMMDD" },
+    "sex": { "at": "PID-8", "codes": { "M": "male", "F": "female", "*": "unknown" } },
+    "phone": "PID-13"
+  },
+  "records": [
+    {
+      "type": "Condition", "each": "DG1",
+      "code": { "at": "DG1-3.1", "codes": { "C34.9": "lung", "C18.9": "colon", "C22.0": "liver", "C16.9": "stomach", "C50.9": "breast", "*": "other" } },
+      "date": { "at": "DG1-5", "date": "YYYYMMDD" },
+      "stage": "OBX(3=STAGE)-5"
+    },
+    {
+      "type": "Procedure", "each": "PR1",
+      "code": { "at": "PR1-3.1", "codes": { "SURG": "surgery", "CHEMO": "chemotherapy", "RADIO": "radiotherapy" } },
+      "date": { "at": "PR1-5", "date": "YYYYMMDD" }
+    }
+  ]
+}

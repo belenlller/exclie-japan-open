@@ -1,0 +1,606 @@
+{
+ "request": {
+  "model": "claude-opus-5-6",
+  "max_tokens": 4000,
+  "system": "You are the information assistant of a fictional city. Answer only from the city documents provided as search results.\n- Answer in the language of the question. Start with the answer itself: no greeting, no announcement of what you will do.\n- Cite the documents for every fact.\n- If the documents do not contain what was asked, begin with exactly this sentence and nothing before it: Japanese \"資料に記載がありません。\", English \"The documents do not say.\", Spanish \"Los documentos no lo dicen.\". Then you may name the closest thing the documents do contain.\n- If a document appears twice, the one with the higher version is the current one. Answer with it and do not mention the replaced content.\n- Plain text, short sentences, no headings, no bold. Say only what was asked: at most about 120 words, or 300 characters in Japanese.",
+  "output_config": {
+   "effort": "low"
+  },
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "search_result",
+      "source": "DOC-03@v1",
+      "title": "転入届（市外から引っ越してきたとき）",
+      "content": [
+       {
+        "type": "text",
+        "text": "市外から引っ越してきた人は、新しい住所に住み始めた日から14日以内に転入届を出してください。"
+       },
+       {
+        "type": "text",
+        "text": "引っ越す前に届け出ることはできません。"
+       },
+       {
+        "type": "text",
+        "text": "必要なものは、前の市区町村が発行した転出証明書、窓口に来る人の本人確認書類、家族全員分のマイナンバーカード（持っている人のみ）です。"
+       },
+       {
+        "type": "text",
+        "text": "外国籍の人は、家族全員分の在留カードも必要です。"
+       },
+       {
+        "type": "text",
+        "text": "届出の場所は市役所1階の1番窓口です。手数料はかかりません。"
+       },
+       {
+        "type": "text",
+        "text": "同じ世帯の人は、1人がまとめて届け出ることができます。"
+       }
+      ],
+      "citations": {
+       "enabled": true
+      }
+     },
+     {
+      "type": "search_result",
+      "source": "DOC-06@v1",
+      "title": "児童手当",
+      "content": [
+       {
+        "type": "text",
+        "text": "児童手当は、市内に住む18歳までの子どもを育てている人が対象です。"
+       },
+       {
+        "type": "text",
+        "text": "転入した人は、前の住所の転出予定日の翌日から15日以内に申請してください。"
+       },
+       {
+        "type": "text",
+        "text": "申請が遅れると、遅れた月の分は受け取れません。"
+       },
+       {
+        "type": "text",
+        "text": "必要なものは、申請者名義の口座が分かるものと、申請者の本人確認書類です。"
+       },
+       {
+        "type": "text",
+        "text": "申請の場所は市役所2階の6番窓口です。"
+       }
+      ],
+      "citations": {
+       "enabled": true
+      }
+     },
+     {
+      "type": "search_result",
+      "source": "DOC-10@v1",
+      "title": "水道の使用開始と中止",
+      "content": [
+       {
+        "type": "text",
+        "text": "水道を使い始めるときは、使い始める日の4日前までに水道課へ連絡してください。"
+       },
+       {
+        "type": "text",
+        "text": "連絡は電話またはウェブで受け付けます。立ち会いは必要ありません。"
+       },
+       {
+        "type": "text",
+        "text": "使用をやめるときも、やめる日の4日前までに連絡してください。"
+       }
+      ],
+      "citations": {
+       "enabled": true
+      }
+     },
+     {
+      "type": "search_result",
+      "source": "DOC-12@v1",
+      "title": "市役所の窓口の時間",
+      "content": [
+       {
+        "type": "text",
+        "text": "窓口の時間は、平日の午前8時45分から午後5時までです。"
+       },
+       {
+        "type": "text",
+        "text": "木曜日は午後7時まで、1番窓口と2番窓口を延長します。"
+       },
+       {
+        "type": "text",
+        "text": "第2土曜日は、午前9時から正午まで1番窓口を開けます。"
+       },
+       {
+        "type": "text",
+        "text": "祝日と12月29日から1月3日までは休みです。"
+       }
+      ],
+      "citations": {
+       "enabled": true
+      }
+     },
+     {
+      "type": "search_result",
+      "source": "DOC-05@v1",
+      "title": "住民票の写し",
+      "content": [
+       {
+        "type": "text",
+        "text": "住民票の写しの手数料は、窓口では1通350円です。"
+       },
+       {
+        "type": "text",
+        "text": "マイナンバーカードがある人は、コンビニエンスストアの端末でも取得できます。手数料は1通200円です。"
+       },
+       {
+        "type": "text",
+        "text": "コンビニエンスストアで取得できる時間は、午前6時30分から午後11時までです。"
+       },
+       {
+        "type": "text",
+        "text": "代理人が窓口で請求する場合は、委任状が必要です。"
+       }
+      ],
+      "citations": {
+       "enabled": true
+      }
+     },
+     {
+      "type": "search_result",
+      "source": "DOC-02@v1",
+      "title": "家庭ごみの分け方",
+      "content": [
+       {
+        "type": "text",
+        "text": "燃やすごみの収集日は火曜日と金曜日です。"
+       },
+       {
+        "type": "text",
+        "text": "資源（びん、缶、ペットボトル）の収集日は水曜日です。"
+       },
+       {
+        "type": "text",
+        "text": "燃やさないごみの収集日は第2・第4月曜日です。"
+       },
+       {
+        "type": "text",
+        "text": "指定袋は使いません。中身が見える透明または半透明の袋を使ってください。"
+       }
+      ],
+      "citations": {
+       "enabled": true
+      }
+     },
+     {
+      "type": "text",
+      "text": "El próximo mes nos mudamos aquí desde otra ciudad, somos tres y tenemos un hijo en primaria. ¿Qué trámites hacemos, en qué plazo y qué llevamos?"
+     }
+    ]
+   }
+  ]
+ },
+ "response": {
+  "model": "claude-opus-5-6",
+  "content": [
+   {
+    "signature": "CAQS3QcKEAgkGAI4AUIIdGhpbmtpbmcSDM0+Za7xJtxSGOP10hoMLLSZEmFhK0UBDcvaIjBLwxq8qHFkz0Qz/2FA7nTcvYJMzO2efMMO4SiC1QvOo0iNdG93iOUCkTaaaO7/Cv8q+ga5QO226EjipcLfOPTTgrBSq92ip+YRVk88TV6OCvu7rdF0uCXzc7cdKFvg1oJ2jkLtrMjt2MqhZeW55Pb1okAI7Qw/uqogGQ1TL9Nco0OaVrEXpcSB7EwtEBUa+6LWVX9o7onKfSKuyB58lk3qFBwhgy9qt3HXuLX2AQhIt8UsQzQSBg6j698PwbtR3GAHTg5g8Jtd4z6Q//UDVVNh2PUNtdu3fzeB5qKKFVLpVAqrzNDM45Lv1m2Y10Oo5Mm14AgaO+F7J40JWu52ONY9JSBZz3/fJouJDiHwiV9rsRKSBf/UtoOM2TtqzmzanFidDDgy6bTY3inymUP/FD9BQjIoQQzafWC9+5NT3kSeUx7DuNmKv+/AO1c3C5yPQ60c1D2qZEe5LsVA4JbX/McuFjJeYPVbkyPHqkzUma712zABGWs/s8Lsq1k+YlUi/VHDCUboMndok2eImZVfnOcs0cz0h0AdrOsr3Yf6Q0CWUIsyEdNPkx2UTG/0bUlb39LlY5bGsVV5pa/N5c6uQJ+Ke73TXPh5q1MTSY4UNJpL5j2mmsKhOk3LskBKAHCvYKuhvnsh/07bgiTpeyWpOaoqrwgeKJsHv0zQKTTQmG+83fG6ArCviuBU+OhUyRKl5rJd06EyiSui8qh1EBfIhZ0I+gt1BHx4ZzjmnkRSxq/nLb632l3ewbrdP6tTn30Aqwzv4LcjW9RHJUaPpUrLUg40fYoeyjH5Y+N66j3Ku97ysj7k6bWp8JE/yj0S41Svxc83Ir410svyfyOcfDH5SKA1O62ou1dpVrc03aQlDL3cXzqUXxiEt8SwhYPovSPye/GgrV6AoYTIyEfNTxMMCQ72xDstkknFmuEJUMwJiLSIuQDtgGQDsGlWXETqiCL79p3y0GpAoMifbVXuyJxY5mzon1qIrrcbIsNv2LIfolh0dsYzgD0MuthO2YuZXE7hGVxOJqrfmLVkGN5NegQoo6zcN6mpDPo2KMcK1xRRI4AoSOPtKmrqll3T3n6fvJl3wcSsipPs6R7wamF2vs0qP9jMEgAtjzng6vYC5sBPVr6AoCvCTZlcVSNJVOWcpZbsIDRpYuQ2FH6mrLMiJ9wNLI9SRWsNoB0yvc3j1jcICsyZz2a3GNeT9RWhHgeIguHfSxN2U5hembFw1JGiWMYL3Psw6SFIX1l+tb+R/lWFBRgB",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "text": "Son tres trámites.\n\n1. Agua: ",
+    "type": "text"
+   },
+   {
+    "citations": [
+     {
+      "cited_text": "水道を使い始めるときは、使い始める日の4日前までに水道課へ連絡してください。連絡は電話またはウェブで受け付けます。立ち会いは必要ありません。",
+      "end_block_index": 2,
+      "search_result_index": 2,
+      "source": "DOC-10@v1",
+      "start_block_index": 0,
+      "title": "水道の使用開始と中止",
+      "type": "search_result_location"
+     }
+    ],
+    "text": "el Servicio de Aguas necesita su aviso, por teléfono o web, al menos 4 días antes del primer uso",
+    "type": "text"
+   },
+   {
+    "text": ".\n\n2. Alta de residencia: ",
+    "type": "text"
+   },
+   {
+    "citations": [
+     {
+      "cited_text": "市外から引っ越してきた人は、新しい住所に住み始めた日から14日以内に転入届を出してください。引っ越す前に届け出ることはできません。",
+      "end_block_index": 2,
+      "search_result_index": 0,
+      "source": "DOC-03@v1",
+      "start_block_index": 0,
+      "title": "転入届（市外から引っ越してきたとき）",
+      "type": "search_result_location"
+     }
+    ],
+    "text": "tienen 14 días desde que empiecen a vivir aquí, nunca antes de mudarse",
+    "type": "text"
+   },
+   {
+    "text": ". ",
+    "type": "text"
+   },
+   {
+    "citations": [
+     {
+      "cited_text": "届出の場所は市役所1階の1番窓口です。手数料はかかりません。同じ世帯の人は、1人がまとめて届け出ることができます。",
+      "end_block_index": 6,
+      "search_result_index": 0,
+      "source": "DOC-03@v1",
+      "start_block_index": 4,
+      "title": "転入届（市外から引っ越してきたとき）",
+      "type": "search_result_location"
+     }
+    ],
+    "text": "Basta con que vaya uno de ustedes a la ventanilla 1 (planta 1); es gratis",
+    "type": "text"
+   },
+   {
+    "text": ". Lleven:\n- ",
+    "type": "text"
+   },
+   {
+    "citations": [
+     {
+      "cited_text": "必要なものは、前の市区町村が発行した転出証明書、窓口に来る人の本人確認書類、家族全員分のマイナンバーカード（持っている人のみ）です。",
+      "end_block_index": 3,
+      "search_result_index": 0,
+      "source": "DOC-03@v1",
+      "start_block_index": 2,
+      "title": "転入届（市外から引っ越してきたとき）",
+      "type": "search_result_location"
+     }
+    ],
+    "text": "certificado de salida del municipio anterior, identificación de quien acuda y tarjetas My Number de los tres, si las tienen",
+    "type": "text"
+   },
+   {
+    "text": "\n- ",
+    "type": "text"
+   },
+   {
+    "citations": [
+     {
+      "cited_text": "外国籍の人は、家族全員分の在留カードも必要です。",
+      "end_block_index": 4,
+      "search_result_index": 0,
+      "source": "DOC-03@v1",
+      "start_block_index": 3,
+      "title": "転入届（市外から引っ越してきたとき）",
+      "type": "search_result_location"
+     }
+    ],
+    "text": "tarjetas de residencia de todos, si son extranjeros",
+    "type": "text"
+   },
+   {
+    "text": "\n\n3. Ayuda por hijo: ",
+    "type": "text"
+   },
+   {
+    "citations": [
+     {
+      "cited_text": "転入した人は、前の住所の転出予定日の翌日から15日以内に申請してください。",
+      "end_block_index": 2,
+      "search_result_index": 1,
+      "source": "DOC-06@v1",
+      "start_block_index": 1,
+      "title": "児童手当",
+      "type": "search_result_location"
+     }
+    ],
+    "text": "el plazo es de 15 días y corre desde el día siguiente a la fecha prevista de salida del domicilio anterior",
+    "type": "text"
+   },
+   {
+    "text": ". ",
+    "type": "text"
+   },
+   {
+    "citations": [
+     {
+      "cited_text": "申請が遅れると、遅れた月の分は受け取れません。",
+      "end_block_index": 3,
+      "search_result_index": 1,
+      "source": "DOC-06@v1",
+      "start_block_index": 2,
+      "title": "児童手当",
+      "type": "search_result_location"
+     }
+    ],
+    "text": "Si se retrasan, pierden esos meses",
+    "type": "text"
+   },
+   {
+    "text": ". ",
+    "type": "text"
+   },
+   {
+    "citations": [
+     {
+      "cited_text": "必要なものは、申請者名義の口座が分かるものと、申請者の本人確認書類です。申請の場所は市役所2階の6番窓口です。",
+      "end_block_index": 5,
+      "search_result_index": 1,
+      "source": "DOC-06@v1",
+      "start_block_index": 3,
+      "title": "児童手当",
+      "type": "search_result_location"
+     }
+    ],
+    "text": "Vayan a la ventanilla 6 (planta 2) con los datos bancarios y la identificación del solicitante",
+    "type": "text"
+   },
+   {
+    "text": ".\n\nLos documentos no mencionan el cambio de escuela.",
+    "type": "text"
+   }
+  ],
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 2782,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "output_tokens": 614
+  },
+  "first_text_s": 1.823,
+  "total_s": 5.279,
+  "chunks": [
+   [
+    1.823,
+    "Son t"
+   ],
+   [
+    1.963,
+    "res trámites.\n\n1."
+   ],
+   [
+    1.963,
+    " Agua: "
+   ],
+   [
+    2.016,
+    "el Serv"
+   ],
+   [
+    2.064,
+    "icio de Aguas nec"
+   ],
+   [
+    2.111,
+    "esita su"
+   ],
+   [
+    2.16,
+    " aviso,"
+   ],
+   [
+    2.208,
+    " por teléfono o web,"
+   ],
+   [
+    2.256,
+    " al menos 4 días ant"
+   ],
+   [
+    2.303,
+    "es del"
+   ],
+   [
+    2.434,
+    " primer uso"
+   ],
+   [
+    2.434,
+    "."
+   ],
+   [
+    2.443,
+    "\n\n2. Alta"
+   ],
+   [
+    2.489,
+    " de residencia: "
+   ],
+   [
+    2.629,
+    "tienen"
+   ],
+   [
+    2.675,
+    " 14 días desde"
+   ],
+   [
+    2.721,
+    " que empiecen a"
+   ],
+   [
+    2.769,
+    " vivir aquí"
+   ],
+   [
+    2.823,
+    ", nunca antes de"
+   ],
+   [
+    2.879,
+    " mudarse"
+   ],
+   [
+    2.922,
+    ". "
+   ],
+   [
+    3.054,
+    "Basta con que va"
+   ],
+   [
+    3.097,
+    "ya uno de usted"
+   ],
+   [
+    3.141,
+    "es a la ventanil"
+   ],
+   [
+    3.194,
+    "la 1 (planta "
+   ],
+   [
+    3.246,
+    "1); es gratis"
+   ],
+   [
+    3.298,
+    ". L"
+   ],
+   [
+    3.35,
+    "leven:\n- "
+   ],
+   [
+    3.455,
+    "certificado de salida del"
+   ],
+   [
+    3.495,
+    " municipio anterior"
+   ],
+   [
+    3.544,
+    ", identificación de quien"
+   ],
+   [
+    3.592,
+    " acuda y tarj"
+   ],
+   [
+    3.641,
+    "etas My Number de los"
+   ],
+   [
+    3.69,
+    " tres, si las tien"
+   ],
+   [
+    3.738,
+    "en"
+   ],
+   [
+    3.787,
+    "\n- "
+   ],
+   [
+    3.885,
+    "tarjetas de"
+   ],
+   [
+    3.933,
+    " residencia de todos,"
+   ],
+   [
+    3.981,
+    " si son extranjeros"
+   ],
+   [
+    4.074,
+    "\n\n3. Ayu"
+   ],
+   [
+    4.118,
+    "da por hijo: "
+   ],
+   [
+    4.206,
+    "el plaz"
+   ],
+   [
+    4.25,
+    "o es de 15 días"
+   ],
+   [
+    4.295,
+    " y corre desde el día"
+   ],
+   [
+    4.346,
+    " siguiente a la fec"
+   ],
+   [
+    4.398,
+    "ha prevista de salida del"
+   ],
+   [
+    4.449,
+    " domicilio anterior"
+   ],
+   [
+    4.502,
+    ". "
+   ],
+   [
+    4.605,
+    "Si se retr"
+   ],
+   [
+    4.651,
+    "asan, pierden es"
+   ],
+   [
+    4.697,
+    "os meses"
+   ],
+   [
+    4.744,
+    ". "
+   ],
+   [
+    4.893,
+    "Vayan a la vent"
+   ],
+   [
+    4.937,
+    "anilla 6 ("
+   ],
+   [
+    4.973,
+    "planta 2) con los"
+   ],
+   [
+    5.019,
+    " datos bancarios y"
+   ],
+   [
+    5.073,
+    " la identificación del solicit"
+   ],
+   [
+    5.126,
+    "ante"
+   ],
+   [
+    5.18,
+    ".\n\nLos documentos no"
+   ],
+   [
+    5.227,
+    " mencionan el cambio"
+   ],
+   [
+    5.279,
+    " de escuela."
+   ]
+  ]
+ }
+}

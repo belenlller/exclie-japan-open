@@ -1,0 +1,19 @@
+# What happens to each task when a transfer is cancelled halfway.
+# First key: was the task created by the transfer, or was it there before? Second key: how far had it got?
+#   cancel      it only made sense if the patient moved, and nobody has started it
+#   send_back   it returns to the ward that asked for it, still requested
+#   ask_person  someone already started it: leave it exactly as it is and put it on a person's list
+#   keep        finished or already cancelled work is never changed
+# A combination that is not here stops the whole cancellation; nothing is half done.
+
+[transfer]
+requested = "cancel"
+started = "ask_person"
+done = "keep"
+cancelled = "keep"
+
+[before]
+requested = "send_back"
+started = "ask_person"
+done = "keep"
+cancelled = "keep"

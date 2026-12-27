@@ -1,0 +1,6 @@
+{
+ "name": "Jordan Sample",
+ "lang": "en",
+ "cv": "Resume\nName: Jordan Sample\nDate of birth: 9 August 1995 (31 years old)\nGender: non-binary\nNationality: Canadian\nMarital status: single\nPhoto: [photo_p3.jpg]\n\nMarch 2019 to present: booking platform, back end in Node.js with TypeScript.\nMarch 2021 to present: React front end of the same platform.\nMarch 2020 to present: AWS infrastructure (ECS, RDS) for the platform.\nJune 2022 to present: automated tests and CI/CD pipelines with GitHub Actions.\nJapanese: JLPT N2 (December 2023).\n",
+ "note": "Interview note, 20 November 2026\nHas never written PHP in a paid project.\nWants to keep working on Node.js.\n"
+}

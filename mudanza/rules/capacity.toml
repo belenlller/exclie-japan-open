@@ -1,0 +1,7 @@
+# Assumptions of the capacity sheet. These are decisions, not measurements: change them for your site.
+years = 5                 # how long the new hardware must last
+years_of_history = 9      # years of images the old server holds; an average year is total / this
+yearly_growth = 0.10      # each year brings this much more than the previous one
+copies = 2                # full copies kept (the live one counts)
+free_share = 0.25         # share of the disk that must stay empty
+hours_per_night = 6       # window in which the old server can be read without disturbing work

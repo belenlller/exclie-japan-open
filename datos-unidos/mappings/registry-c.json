@@ -1,0 +1,20 @@
+{
+  "system": "registry-c",
+  "role": "reports",
+  "format": "csv",
+  "charset": "utf-8",
+  "messageId": "row_no",
+  "hospital": "hospital",
+  "patient": {
+    "id": "patient_no",
+    "kana": { "family": { "at": "name_kana", "word": 1 }, "given": { "at": "name_kana", "word": 2 } },
+    "birthDate": { "at": "birth", "date": "JP-ERA" }
+  },
+  "records": [
+    {
+      "type": "Outcome",
+      "code": { "at": "outcome", "codes": { "寛解": "remission", "安定": "stable", "進行": "progression", "死亡": "deceased" } },
+      "date": { "at": "outcome_date", "date": "YYYY-MM-DD" }
+    }
+  ]
+}

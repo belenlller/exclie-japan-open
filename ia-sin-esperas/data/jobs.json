@@ -1,0 +1,42 @@
+{
+ "V1": {
+  "lang": "ja",
+  "title": "予約システムのサーバー開発",
+  "text": "求人票: 予約システムのサーバー開発\n必須条件\n・PHPでの開発経験3年以上\n・MySQLなどのデータベースを使った開発経験\n歓迎条件\n・Dockerの使用経験\n・チームリーダーの経験\n"
+ },
+ "V2": {
+  "lang": "en",
+  "title": "Web platform engineer",
+  "text": "Job opening: web platform engineer\nRequired\n- At least three years building web applications in PHP\n- Experience with AWS\nNice to have\n- React\n- Japanese at JLPT N2 or above\n"
+ },
+ "V3": {
+  "lang": "es",
+  "title": "Programación de sistemas internos",
+  "text": "Vacante: programación de sistemas internos\nIndispensable\n- Tres años o más programando en PHP\n- Manejo de bases de datos SQL\nDeseable\n- Haber usado Docker\n- Node.js\n"
+ },
+ "V4": {
+  "lang": "ja",
+  "title": "予約サービスのフルスタック開発",
+  "text": "求人票: 予約サービスのフルスタック開発\n必須条件\n・Node.jsでのサーバー開発経験3年以上\n・ReactまたはVue.jsでの画面開発経験2年以上\n歓迎条件\n・TypeScriptの使用経験\n・日本語能力試験N3以上\n"
+ },
+ "V5": {
+  "lang": "ja",
+  "title": "医療システムの連携開発",
+  "text": "求人票: 医療システムの連携開発\n必須条件\n・DICOMを扱った開発経験\n・HL7による連携の開発経験3年以上\n・日本語能力試験N3以上\n歓迎条件\n・Pythonの使用経験\n"
+ },
+ "V6": {
+  "lang": "en",
+  "title": "Cloud infrastructure lead",
+  "text": "Job opening: cloud infrastructure lead\nRequired\n- 5+ years running systems on AWS\n- Kubernetes in production, at least two years\n- Experience leading a team\nNice to have\n- CI/CD pipelines\n"
+ },
+ "V7": {
+  "lang": "es",
+  "title": "Desarrollo de pantallas",
+  "text": "Vacante: desarrollo de pantallas\nIndispensable\n- React, mínimo 3 años\n- TypeScript, mínimo 2 años\nDeseable\n- Pruebas automatizadas\n- Japonés JLPT N3 o superior\n"
+ },
+ "V8": {
+  "lang": "ja",
+  "title": "データ集計ツールの開発",
+  "text": "求人票: データ集計ツールの開発\n必須条件\n・Pythonの実務経験3年以上\n・PostgreSQLまたはMySQLの使用経験\n歓迎条件\n・AWSの使用経験\n"
+ }
+}

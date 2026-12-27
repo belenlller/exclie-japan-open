@@ -1,0 +1,20 @@
+{
+  "system": "clinic-d",
+  "role": "registers",
+  "format": "csv",
+  "charset": "shift_jis",
+  "messageId": "伝票番号",
+  "hospital": "=D",
+  "patient": {
+    "id": "患者番号",
+    "kanji": { "family": "姓", "given": "名" },
+    "kana": { "family": "セイ", "given": "メイ" },
+    "birthDate": { "at": "生年月日", "date": "JP-ERA" },
+    "sex": { "at": "性別", "codes": { "男": "male", "女": "female", "*": "unknown" } },
+    "phone": "電話"
+  },
+  "records": [
+    { "type": "Condition", "code": { "at": "病名", "codes": { "肺癌": "lung", "大腸癌": "colon", "肝癌": "liver", "胃癌": "stomach", "乳癌": "breast", "*": "other" } }, "date": { "at": "診断日", "date": "YYYY/MM/DD" }, "stage": "病期" },
+    { "type": "Procedure", "code": { "at": "治療", "codes": { "手術": "surgery", "化学療法": "chemotherapy", "放射線": "radiotherapy" } }, "date": { "at": "治療日", "date": "YYYY/MM/DD" } }
+  ]
+}

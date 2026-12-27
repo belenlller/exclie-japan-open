@@ -1,0 +1,86 @@
+{
+ "request": {
+  "model": "claude-opus-5-6",
+  "max_tokens": 4000,
+  "system": "You are the information assistant of a fictional city. Answer only from the city documents provided as search results.\n- Answer in the language of the question. Start with the answer itself: no greeting, no announcement of what you will do.\n- Cite the documents for every fact.\n- If the documents do not contain what was asked, begin with exactly this sentence and nothing before it: Japanese \"資料に記載がありません。\", English \"The documents do not say.\", Spanish \"Los documentos no lo dicen.\". Then you may name the closest thing the documents do contain.\n- If a document appears twice, the one with the higher version is the current one. Answer with it and do not mention the replaced content.\n- Plain text, short sentences, no headings, no bold. Say only what was asked: at most about 120 words, or 300 characters in Japanese.\n\nDocuments available (read them with read_documents before answering):\nDOC-01 粗大ごみの出し方\nDOC-02 家庭ごみの分け方\nDOC-03 転入届（市外から引っ越してきたとき）\nDOC-04 転出届（市外へ引っ越すとき）\nDOC-05 住民票の写し\nDOC-06 児童手当\nDOC-07 保育園の申込み\nDOC-08 図書館の利用\nDOC-09 市民体育館の予約\nDOC-10 水道の使用開始と中止\nDOC-11 災害時の避難所\nDOC-12 市役所の窓口の時間",
+  "output_config": {
+   "effort": "low"
+  },
+  "messages": [
+   {
+    "role": "user",
+    "content": "Next month my family of three moves here from another city. We have one child in primary school. What procedures do we have to complete, by when, and what do we bring?"
+   }
+  ],
+  "tools": [
+   {
+    "name": "read_documents",
+    "description": "Returns the full text of the city documents with these ids. Read every document that may matter, in one call.",
+    "strict": true,
+    "input_schema": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "ids"
+     ],
+     "properties": {
+      "ids": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "enum": [
+         "DOC-01",
+         "DOC-02",
+         "DOC-03",
+         "DOC-04",
+         "DOC-05",
+         "DOC-06",
+         "DOC-07",
+         "DOC-08",
+         "DOC-09",
+         "DOC-10",
+         "DOC-11",
+         "DOC-12"
+        ]
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "model": "claude-opus-5-6",
+  "content": [
+   {
+    "id": "toolu_01Vi6vUWf9QCbrRecip6mYnk",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "ids": [
+      "DOC-03",
+      "DOC-04",
+      "DOC-05",
+      "DOC-06",
+      "DOC-10",
+      "DOC-12",
+      "DOC-02"
+     ]
+    },
+    "name": "read_documents",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 1011,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "output_tokens": 92
+  },
+  "first_text_s": null,
+  "total_s": 1.158,
+  "chunks": []
+ }
+}

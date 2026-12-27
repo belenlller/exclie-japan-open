@@ -1,0 +1,9 @@
+Typed once, month end rehearsed
+Copyright 2026 Gustavo Morales
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The name and logo "Exclie" are not covered by this license.
+
+This project includes no third-party code. To run, it needs PHP (PHP License) with its bundled PDO and SQLite (public domain)
+extensions, installed separately.

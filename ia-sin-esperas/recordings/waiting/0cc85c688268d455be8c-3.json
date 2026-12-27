@@ -1,0 +1,705 @@
+{
+ "request": {
+  "model": "claude-opus-5-6",
+  "max_tokens": 4000,
+  "system": "You are the information assistant of a fictional city. Answer only from the city documents provided as search results.\n- Answer in the language of the question. Start with the answer itself: no greeting, no announcement of what you will do.\n- Cite the documents for every fact.\n- If the documents do not contain what was asked, begin with exactly this sentence and nothing before it: Japanese \"資料に記載がありません。\", English \"The documents do not say.\", Spanish \"Los documentos no lo dicen.\". Then you may name the closest thing the documents do contain.\n- If a document appears twice, the one with the higher version is the current one. Answer with it and do not mention the replaced content.\n- Plain text, short sentences, no headings, no bold. Say only what was asked: at most about 120 words, or 300 characters in Japanese.\n\nDocuments available (read them with read_documents before answering):\nDOC-01 粗大ごみの出し方\nDOC-02 家庭ごみの分け方\nDOC-03 転入届（市外から引っ越してきたとき）\nDOC-04 転出届（市外へ引っ越すとき）\nDOC-05 住民票の写し\nDOC-06 児童手当\nDOC-07 保育園の申込み\nDOC-08 図書館の利用\nDOC-09 市民体育館の予約\nDOC-10 水道の使用開始と中止\nDOC-11 災害時の避難所\nDOC-12 市役所の窓口の時間",
+  "output_config": {
+   "effort": "low"
+  },
+  "messages": [
+   {
+    "role": "user",
+    "content": "Next month my family of three moves here from another city. We have one child in primary school. What procedures do we have to complete, by when, and what do we bring?"
+   },
+   {
+    "role": "assistant",
+    "content": [
+     {
+      "id": "toolu_01TT5EHwqdkne4fUSQkcJpno",
+      "caller": {
+       "type": "direct"
+      },
+      "input": {
+       "ids": [
+        "DOC-03",
+        "DOC-04",
+        "DOC-05",
+        "DOC-06",
+        "DOC-07",
+        "DOC-10",
+        "DOC-12",
+        "DOC-02"
+       ]
+      },
+      "name": "read_documents",
+      "type": "tool_use"
+     }
+    ]
+   },
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "tool_result",
+      "tool_use_id": "toolu_01TT5EHwqdkne4fUSQkcJpno",
+      "content": [
+       {
+        "type": "search_result",
+        "source": "DOC-03@v1",
+        "title": "転入届（市外から引っ越してきたとき）",
+        "content": [
+         {
+          "type": "text",
+          "text": "市外から引っ越してきた人は、新しい住所に住み始めた日から14日以内に転入届を出してください。"
+         },
+         {
+          "type": "text",
+          "text": "引っ越す前に届け出ることはできません。"
+         },
+         {
+          "type": "text",
+          "text": "必要なものは、前の市区町村が発行した転出証明書、窓口に来る人の本人確認書類、家族全員分のマイナンバーカード（持っている人のみ）です。"
+         },
+         {
+          "type": "text",
+          "text": "外国籍の人は、家族全員分の在留カードも必要です。"
+         },
+         {
+          "type": "text",
+          "text": "届出の場所は市役所1階の1番窓口です。手数料はかかりません。"
+         },
+         {
+          "type": "text",
+          "text": "同じ世帯の人は、1人がまとめて届け出ることができます。"
+         }
+        ],
+        "citations": {
+         "enabled": true
+        }
+       },
+       {
+        "type": "search_result",
+        "source": "DOC-04@v1",
+        "title": "転出届（市外へ引っ越すとき）",
+        "content": [
+         {
+          "type": "text",
+          "text": "市外へ引っ越す人は、引っ越す日の14日前から転出届を出すことができます。"
+         },
+         {
+          "type": "text",
+          "text": "届け出ると、転出証明書を発行します。手数料はかかりません。"
+         },
+         {
+          "type": "text",
+          "text": "郵送でも受け付けます。返信用の封筒と切手を同封してください。"
+         }
+        ],
+        "citations": {
+         "enabled": true
+        }
+       },
+       {
+        "type": "search_result",
+        "source": "DOC-05@v1",
+        "title": "住民票の写し",
+        "content": [
+         {
+          "type": "text",
+          "text": "住民票の写しの手数料は、窓口では1通350円です。"
+         },
+         {
+          "type": "text",
+          "text": "マイナンバーカードがある人は、コンビニエンスストアの端末でも取得できます。手数料は1通200円です。"
+         },
+         {
+          "type": "text",
+          "text": "コンビニエンスストアで取得できる時間は、午前6時30分から午後11時までです。"
+         },
+         {
+          "type": "text",
+          "text": "代理人が窓口で請求する場合は、委任状が必要です。"
+         }
+        ],
+        "citations": {
+         "enabled": true
+        }
+       },
+       {
+        "type": "search_result",
+        "source": "DOC-06@v1",
+        "title": "児童手当",
+        "content": [
+         {
+          "type": "text",
+          "text": "児童手当は、市内に住む18歳までの子どもを育てている人が対象です。"
+         },
+         {
+          "type": "text",
+          "text": "転入した人は、前の住所の転出予定日の翌日から15日以内に申請してください。"
+         },
+         {
+          "type": "text",
+          "text": "申請が遅れると、遅れた月の分は受け取れません。"
+         },
+         {
+          "type": "text",
+          "text": "必要なものは、申請者名義の口座が分かるものと、申請者の本人確認書類です。"
+         },
+         {
+          "type": "text",
+          "text": "申請の場所は市役所2階の6番窓口です。"
+         }
+        ],
+        "citations": {
+         "enabled": true
+        }
+       },
+       {
+        "type": "search_result",
+        "source": "DOC-07@v1",
+        "title": "保育園の申込み",
+        "content": [
+         {
+          "type": "text",
+          "text": "4月からの入園の申込期間は、前の年の11月4日から11月28日までです。"
+         },
+         {
+          "type": "text",
+          "text": "年度の途中の入園は、希望する月の前の月の10日までに申し込んでください。"
+         },
+         {
+          "type": "text",
+          "text": "必要なものは、入園申込書と、保護者全員の就労証明書です。"
+         },
+         {
+          "type": "text",
+          "text": "申込みの場所は市役所2階の7番窓口です。"
+         }
+        ],
+        "citations": {
+         "enabled": true
+        }
+       },
+       {
+        "type": "search_result",
+        "source": "DOC-10@v1",
+        "title": "水道の使用開始と中止",
+        "content": [
+         {
+          "type": "text",
+          "text": "水道を使い始めるときは、使い始める日の4日前までに水道課へ連絡してください。"
+         },
+         {
+          "type": "text",
+          "text": "連絡は電話またはウェブで受け付けます。立ち会いは必要ありません。"
+         },
+         {
+          "type": "text",
+          "text": "使用をやめるときも、やめる日の4日前までに連絡してください。"
+         }
+        ],
+        "citations": {
+         "enabled": true
+        }
+       },
+       {
+        "type": "search_result",
+        "source": "DOC-12@v1",
+        "title": "市役所の窓口の時間",
+        "content": [
+         {
+          "type": "text",
+          "text": "窓口の時間は、平日の午前8時45分から午後5時までです。"
+         },
+         {
+          "type": "text",
+          "text": "木曜日は午後7時まで、1番窓口と2番窓口を延長します。"
+         },
+         {
+          "type": "text",
+          "text": "第2土曜日は、午前9時から正午まで1番窓口を開けます。"
+         },
+         {
+          "type": "text",
+          "text": "祝日と12月29日から1月3日までは休みです。"
+         }
+        ],
+        "citations": {
+         "enabled": true
+        }
+       },
+       {
+        "type": "search_result",
+        "source": "DOC-02@v1",
+        "title": "家庭ごみの分け方",
+        "content": [
+         {
+          "type": "text",
+          "text": "燃やすごみの収集日は火曜日と金曜日です。"
+         },
+         {
+          "type": "text",
+          "text": "資源（びん、缶、ペットボトル）の収集日は水曜日です。"
+         },
+         {
+          "type": "text",
+          "text": "燃やさないごみの収集日は第2・第4月曜日です。"
+         },
+         {
+          "type": "text",
+          "text": "指定袋は使いません。中身が見える透明または半透明の袋を使ってください。"
+         }
+        ],
+        "citations": {
+         "enabled": true
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tools": [
+   {
+    "name": "read_documents",
+    "description": "Returns the full text of the city documents with these ids. Read every document that may matter, in one call.",
+    "strict": true,
+    "input_schema": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "ids"
+     ],
+     "properties": {
+      "ids": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "enum": [
+         "DOC-01",
+         "DOC-02",
+         "DOC-03",
+         "DOC-04",
+         "DOC-05",
+         "DOC-06",
+         "DOC-07",
+         "DOC-08",
+         "DOC-09",
+         "DOC-10",
+         "DOC-11",
+         "DOC-12"
+        ]
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "model": "claude-opus-5-6",
+  "content": [
+   {
+    "signature": "CAQSuwYKEAgkGAI4AUIIdGhpbmtpbmcSDNxAAalnHijYWwPlNBoMGKqnl/56Y6oziSW8IjCDdVxTusdxlhwiU46a8ugqSCisZfwLaUgo8Qn7NeCW56XQYdYFfnLcGGKwaQQE/8oq2AUnAfsOHA7Ih7BoDwgNj1qDC+eLYcTY6t5FQunW4/6nGNoh9judO6o6HeDELZsfasfIJXPaWxhzZ4AIICbOQvCH4VWIk4BwrQGmgSrXG09EXOAOLEaAsjDPvNn/6tlBRdfzxxctcAW6l6ssMTcQT3sr9PSHalHEqcTCxdj1OMUCBZXdtU/0eDJkdPdooXuIb+ZuEbPnGlt2niPOgPoWIIryRLfuBWQ1ZKUpZnKv7EQ4A4edWtG9NI58gosCWMmwLdp6vU86+jTNZ0stpvsVgbOCNpND+B0gnhDbaL7znO2zvMS3sdBXMre5a9OZiuSKK2DybRsl8BWc1CnzoT4GJSevcJ0uZlbahnANNHkRBbpqIs1yXdYWPASAKglWxAP9VeJ1clbTDSgJm0aCo7yieq9+pBj1BmRtV8PRxHk4ECAEbk/CCh6ejTIimdaKygsPZ3txXjRAQ6+P0JurFG14+2JVMNfZy/WLT4FrfusLrQ2iaIbBqA9TNv9zmWYUDuqk92NhRsxS7C6VPGMf8qhy0h2RIDWt0R4XBfT0BC1VFWicl6jgV7azYROr1MuAMaAZu2mX82eIK7zlLx+S9TK1Mp/3bV0PLe1sohjbJj/b2nDQeOjHGgDGlasvJ73AMg72B9PikgFzQM6pemWW4V8dAF5JD0/xQSp0Ri+QqVVC4lV6dXrcZBsRxezvMH1pA9ETAS2QefbuIvWeUp8xhyzSoh4ZQ6cm4D0qaRrAtHcPo4E8+IbW0Pe/jl5t7QHKTK7/+9KFx35uEhbxxqK7SnMDpaLlshdhD2zzFxzV2G/7l1oumIzzC8wj49ZOWf+V0XoGseAoqt+miwh4s4tvjqMAQCKb0SwAVWv32jJ26ZUXsHGrDi0Ecr8q5Iha3kYAyIahijZXcr8fuzEN9mbNNu8EwxEo6mXedpx7+YksHu4TZAzcjeoUduMj/2Osu8+uP5VYSroLJIH00nRbGhgB",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "text": "You have three procedures to complete.\n\n1. Water: ",
+    "type": "text"
+   },
+   {
+    "citations": [
+     {
+      "cited_text": "水道を使い始めるときは、使い始める日の4日前までに水道課へ連絡してください。連絡は電話またはウェブで受け付けます。立ち会いは必要ありません。",
+      "end_block_index": 2,
+      "search_result_index": 5,
+      "source": "DOC-10@v1",
+      "start_block_index": 0,
+      "title": "水道の使用開始と中止",
+      "type": "search_result_location"
+     }
+    ],
+    "text": "Phone the waterworks section or use its website at least 4 days before you need supply.",
+    "type": "text"
+   },
+   {
+    "text": "\n\n2. Moving-in notice: ",
+    "type": "text"
+   },
+   {
+    "citations": [
+     {
+      "cited_text": "市外から引っ越してきた人は、新しい住所に住み始めた日から14日以内に転入届を出してください。引っ越す前に届け出ることはできません。",
+      "end_block_index": 2,
+      "search_result_index": 0,
+      "source": "DOC-03@v1",
+      "start_block_index": 0,
+      "title": "転入届（市外から引っ越してきたとき）",
+      "type": "search_result_location"
+     }
+    ],
+    "text": "Your window opens on the day you start living here and closes 14 days later.",
+    "type": "text"
+   },
+   {
+    "text": " ",
+    "type": "text"
+   },
+   {
+    "citations": [
+     {
+      "cited_text": "届出の場所は市役所1階の1番窓口です。手数料はかかりません。同じ世帯の人は、1人がまとめて届け出ることができます。",
+      "end_block_index": 6,
+      "search_result_index": 0,
+      "source": "DOC-03@v1",
+      "start_block_index": 4,
+      "title": "転入届（市外から引っ越してきたとき）",
+      "type": "search_result_location"
+     }
+    ],
+    "text": "One of you can handle it for everyone at counter 1, floor 1, City Hall.",
+    "type": "text"
+   },
+   {
+    "text": " Bring:\n- ",
+    "type": "text"
+   },
+   {
+    "citations": [
+     {
+      "cited_text": "必要なものは、前の市区町村が発行した転出証明書、窓口に来る人の本人確認書類、家族全員分のマイナンバーカード（持っている人のみ）です。",
+      "end_block_index": 3,
+      "search_result_index": 0,
+      "source": "DOC-03@v1",
+      "start_block_index": 2,
+      "title": "転入届（市外から引っ越してきたとき）",
+      "type": "search_result_location"
+     }
+    ],
+    "text": "your previous city's moving-out certificate, the visitor's ID and any My Number cards the family has",
+    "type": "text"
+   },
+   {
+    "text": "\n- ",
+    "type": "text"
+   },
+   {
+    "citations": [
+     {
+      "cited_text": "外国籍の人は、家族全員分の在留カードも必要です。",
+      "end_block_index": 4,
+      "search_result_index": 0,
+      "source": "DOC-03@v1",
+      "start_block_index": 3,
+      "title": "転入届（市外から引っ越してきたとき）",
+      "type": "search_result_location"
+     }
+    ],
+    "text": "residence cards for all, if you are foreign nationals",
+    "type": "text"
+   },
+   {
+    "text": "\n\n3. Child allowance: ",
+    "type": "text"
+   },
+   {
+    "citations": [
+     {
+      "cited_text": "転入した人は、前の住所の転出予定日の翌日から15日以内に申請してください。",
+      "end_block_index": 2,
+      "search_result_index": 3,
+      "source": "DOC-06@v1",
+      "start_block_index": 1,
+      "title": "児童手当",
+      "type": "search_result_location"
+     }
+    ],
+    "text": "You have 15 days, counted from the day after your planned move-out date.",
+    "type": "text"
+   },
+   {
+    "text": " ",
+    "type": "text"
+   },
+   {
+    "citations": [
+     {
+      "cited_text": "申請が遅れると、遅れた月の分は受け取れません。",
+      "end_block_index": 3,
+      "search_result_index": 3,
+      "source": "DOC-06@v1",
+      "start_block_index": 2,
+      "title": "児童手当",
+      "type": "search_result_location"
+     }
+    ],
+    "text": "Late applicants lose money for the months missed.",
+    "type": "text"
+   },
+   {
+    "text": " ",
+    "type": "text"
+   },
+   {
+    "citations": [
+     {
+      "cited_text": "必要なものは、申請者名義の口座が分かるものと、申請者の本人確認書類です。申請の場所は市役所2階の6番窓口です。",
+      "end_block_index": 5,
+      "search_result_index": 3,
+      "source": "DOC-06@v1",
+      "start_block_index": 3,
+      "title": "児童手当",
+      "type": "search_result_location"
+     }
+    ],
+    "text": "Take the applicant's bank account details and ID to counter 6, floor 2.",
+    "type": "text"
+   },
+   {
+    "text": "\n\nThe documents I read do not cover changing primary schools, so ask City Hall.",
+    "type": "text"
+   }
+  ],
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 4037,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "output_tokens": 461
+  },
+  "first_text_s": 4.734,
+  "total_s": 4.736,
+  "chunks": [
+   [
+    4.734,
+    "You have three proc"
+   ],
+   [
+    4.734,
+    "edures to"
+   ],
+   [
+    4.734,
+    " complete.\n\n1. Water"
+   ],
+   [
+    4.734,
+    ": "
+   ],
+   [
+    4.734,
+    "Phone the"
+   ],
+   [
+    4.734,
+    " wa"
+   ],
+   [
+    4.734,
+    "terworks section or use"
+   ],
+   [
+    4.734,
+    " its website at least 4 days"
+   ],
+   [
+    4.734,
+    " before you"
+   ],
+   [
+    4.734,
+    " need sup"
+   ],
+   [
+    4.734,
+    "ply."
+   ],
+   [
+    4.734,
+    "\n\n2. Moving-in"
+   ],
+   [
+    4.734,
+    " notice"
+   ],
+   [
+    4.734,
+    ": "
+   ],
+   [
+    4.734,
+    "Your window"
+   ],
+   [
+    4.734,
+    " opens on the day you start"
+   ],
+   [
+    4.734,
+    " living here and clos"
+   ],
+   [
+    4.734,
+    "es 14 "
+   ],
+   [
+    4.734,
+    "days later."
+   ],
+   [
+    4.734,
+    " "
+   ],
+   [
+    4.734,
+    "One of you"
+   ],
+   [
+    4.734,
+    " can handle it for"
+   ],
+   [
+    4.734,
+    " everyone at coun"
+   ],
+   [
+    4.734,
+    "ter 1, flo"
+   ],
+   [
+    4.734,
+    "or 1, City"
+   ],
+   [
+    4.734,
+    " Hall."
+   ],
+   [
+    4.734,
+    " Bring"
+   ],
+   [
+    4.734,
+    ":\n- "
+   ],
+   [
+    4.735,
+    "your previous city's mo"
+   ],
+   [
+    4.735,
+    "ving-out certificate,"
+   ],
+   [
+    4.735,
+    " the visitor's ID"
+   ],
+   [
+    4.735,
+    " and any My Number cards"
+   ],
+   [
+    4.735,
+    " the family has"
+   ],
+   [
+    4.735,
+    "\n- "
+   ],
+   [
+    4.735,
+    "residence cards for all"
+   ],
+   [
+    4.735,
+    ", if you are fore"
+   ],
+   [
+    4.735,
+    "ign nationals"
+   ],
+   [
+    4.735,
+    "\n\n3. Child allowance"
+   ],
+   [
+    4.735,
+    ": "
+   ],
+   [
+    4.735,
+    "You"
+   ],
+   [
+    4.735,
+    " have 15 days, coun"
+   ],
+   [
+    4.735,
+    "ted from the day after your plan"
+   ],
+   [
+    4.735,
+    "ned move-out date."
+   ],
+   [
+    4.735,
+    " "
+   ],
+   [
+    4.735,
+    "Late appl"
+   ],
+   [
+    4.735,
+    "icants lose money for"
+   ],
+   [
+    4.735,
+    " the months missed."
+   ],
+   [
+    4.735,
+    " "
+   ],
+   [
+    4.735,
+    "Take the applicant's"
+   ],
+   [
+    4.735,
+    " bank account details and ID"
+   ],
+   [
+    4.735,
+    " to counter 6, flo"
+   ],
+   [
+    4.735,
+    "or 2."
+   ],
+   [
+    4.736,
+    "\n\nThe docum"
+   ],
+   [
+    4.736,
+    "ents I read do not cover"
+   ],
+   [
+    4.736,
+    " changing primary schools,"
+   ],
+   [
+    4.736,
+    " so ask City"
+   ],
+   [
+    4.736,
+    " Hall."
+   ]
+  ]
+ }
+}

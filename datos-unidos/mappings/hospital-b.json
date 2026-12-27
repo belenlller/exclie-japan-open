@@ -1,0 +1,31 @@
+{
+  "system": "hospital-b",
+  "role": "registers",
+  "format": "hl7v2",
+  "charset": "iso-2022-jp",
+  "sender": "KARTE-B",
+  "messageId": "MSH-10",
+  "hospital": "=B",
+  "patient": {
+    "id": "PID-2.1",
+    "latin": { "family": "PID-5.1", "given": "PID-5.2" },
+    "kanji": { "family": { "at": "PID-9", "word": 1 }, "given": { "at": "PID-9", "word": 2 } },
+    "kana": { "family": { "at": "ZPI-1", "word": 1 }, "given": { "at": "ZPI-1", "word": 2 } },
+    "birthDate": { "at": "ZPI-2", "date": "YYYY/MM/DD" },
+    "sex": { "at": "PID-8", "codes": { "1": "male", "2": "female", "*": "unknown" } },
+    "phone": "PID-14"
+  },
+  "records": [
+    {
+      "type": "Condition", "each": "ZDG",
+      "code": { "at": "ZDG-2", "codes": { "LUNG": "lung", "COLON": "colon", "HCC": "liver", "GASTRIC": "stomach", "BREAST": "breast", "*": "other" } },
+      "date": { "at": "ZDG-1", "date": "YYYY/MM/DD" },
+      "stage": "ZDG-3"
+    },
+    {
+      "type": "Procedure", "each": "ZTX",
+      "code": { "at": "ZTX-2", "codes": { "OPE": "surgery", "CTX": "chemotherapy", "RTX": "radiotherapy" } },
+      "date": { "at": "ZTX-1", "date": "YYYY/MM/DD" }
+    }
+  ]
+}

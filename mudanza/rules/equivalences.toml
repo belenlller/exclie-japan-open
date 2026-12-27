@@ -1,0 +1,55 @@
+# How each value of the old system is written in the new one.
+# A person fills this in after reading the survey. A value that is not listed here is SET ASIDE, never guessed.
+
+# Which encoding each workstation used to write text. The bytes alone cannot always tell: many are valid in both.
+[station]
+W01 = "cp932"     # Shift_JIS as Windows writes it
+W02 = "cp932"
+U01 = "euc_jp"
+
+[sex]
+1 = "male"
+2 = "female"
+M = "male"
+F = "female"
+9 = "unknown"
+
+[modality]
+CT = "CT"
+XR = "CR"
+MR = "MR"
+US = "US"
+
+[transfer_state]
+1 = "moving"
+2 = "arrived"
+9 = "cancelled"
+
+[task_state]
+1 = "requested"
+2 = "started"
+3 = "done"
+9 = "cancelled"
+
+[task_born]
+T = "transfer"    # the transfer itself created the task
+P = "before"      # it was already requested and moved with the patient
+
+# Era dates. "until" is the last real day of the era. "written_until" accepts dates that old software kept printing
+# after the change of era (H31.06.10 is 2019-06-10). Without "written_until", a date past the end is set aside.
+[era.M]
+start = 1868-01-25
+until = 1912-07-29
+[era.T]
+start = 1912-07-30
+until = 1926-12-24
+[era.S]
+start = 1926-12-25
+until = 1989-01-07
+[era.H]
+start = 1989-01-08
+until = 2019-04-30
+written_until = 2019-12-31
+[era.R]
+start = 2019-05-01
+until = 2099-12-31

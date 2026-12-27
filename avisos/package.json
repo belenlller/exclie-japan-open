@@ -1,0 +1,18 @@
+{
+  "name": "avisos",
+  "version": "1.0.0",
+  "description": "Alerts filtered by rules: bedside-monitor events in, few and useful messages out. Simulation only.",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=22.6" },
+  "scripts": {
+    "demo": "node --experimental-strip-types --no-warnings src/shift.ts",
+    "live": "node --experimental-strip-types --no-warnings src/live.ts",
+    "latency": "node --experimental-strip-types --no-warnings src/latency.ts",
+    "test": "node --experimental-strip-types --no-warnings --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "optionalDependencies": { "@anthropic-ai/sdk": "1.25.0" },
+  "devDependencies": { "@types/node": "26.6.12", "typescript": "7.1.2" }
+}

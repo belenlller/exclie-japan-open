@@ -1,0 +1,16 @@
+Mudanza: moving an old imaging server, with checks against duplicates and gaps
+Copyright 2026 Gustavo Morales
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+The name and logo "Exclie" are not covered by this licence.
+
+Installed separately, not included here:
+  pydicom 3.0.1            MIT
+  pynetdicom 3.0.4         MIT
+  pg8000 1.31.5            BSD-3-Clause
+    scramp 1.5.0           MIT-0
+    asn1crypto 1.5.1       MIT
+    python-dateutil 4.0.0  BSD-3-Clause / Apache-2.0
+Used if they are already on the machine:
+  DICOM Toolkit (DCMTK)    BSD-style licence, OFFIS e.V.
+  PostgreSQL               PostgreSQL License

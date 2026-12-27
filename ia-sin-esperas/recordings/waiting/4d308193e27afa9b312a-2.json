@@ -1,0 +1,585 @@
+{
+ "request": {
+  "model": "claude-opus-5-6",
+  "max_tokens": 4000,
+  "system": "You are the information assistant of a fictional city. Answer only from the city documents provided as search results.\n- Answer in the language of the question. Start with the answer itself: no greeting, no announcement of what you will do.\n- Cite the documents for every fact.\n- If the documents do not contain what was asked, begin with exactly this sentence and nothing before it: Japanese \"資料に記載がありません。\", English \"The documents do not say.\", Spanish \"Los documentos no lo dicen.\". Then you may name the closest thing the documents do contain.\n- If a document appears twice, the one with the higher version is the current one. Answer with it and do not mention the replaced content.\n- Plain text, short sentences, no headings, no bold. Say only what was asked: at most about 120 words, or 300 characters in Japanese.",
+  "output_config": {
+   "effort": "low"
+  },
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "search_result",
+      "source": "DOC-03@v1",
+      "title": "転入届（市外から引っ越してきたとき）",
+      "content": [
+       {
+        "type": "text",
+        "text": "市外から引っ越してきた人は、新しい住所に住み始めた日から14日以内に転入届を出してください。"
+       },
+       {
+        "type": "text",
+        "text": "引っ越す前に届け出ることはできません。"
+       },
+       {
+        "type": "text",
+        "text": "必要なものは、前の市区町村が発行した転出証明書、窓口に来る人の本人確認書類、家族全員分のマイナンバーカード（持っている人のみ）です。"
+       },
+       {
+        "type": "text",
+        "text": "外国籍の人は、家族全員分の在留カードも必要です。"
+       },
+       {
+        "type": "text",
+        "text": "届出の場所は市役所1階の1番窓口です。手数料はかかりません。"
+       },
+       {
+        "type": "text",
+        "text": "同じ世帯の人は、1人がまとめて届け出ることができます。"
+       }
+      ],
+      "citations": {
+       "enabled": true
+      }
+     },
+     {
+      "type": "search_result",
+      "source": "DOC-04@v1",
+      "title": "転出届（市外へ引っ越すとき）",
+      "content": [
+       {
+        "type": "text",
+        "text": "市外へ引っ越す人は、引っ越す日の14日前から転出届を出すことができます。"
+       },
+       {
+        "type": "text",
+        "text": "届け出ると、転出証明書を発行します。手数料はかかりません。"
+       },
+       {
+        "type": "text",
+        "text": "郵送でも受け付けます。返信用の封筒と切手を同封してください。"
+       }
+      ],
+      "citations": {
+       "enabled": true
+      }
+     },
+     {
+      "type": "search_result",
+      "source": "DOC-06@v1",
+      "title": "児童手当",
+      "content": [
+       {
+        "type": "text",
+        "text": "児童手当は、市内に住む18歳までの子どもを育てている人が対象です。"
+       },
+       {
+        "type": "text",
+        "text": "転入した人は、前の住所の転出予定日の翌日から15日以内に申請してください。"
+       },
+       {
+        "type": "text",
+        "text": "申請が遅れると、遅れた月の分は受け取れません。"
+       },
+       {
+        "type": "text",
+        "text": "必要なものは、申請者名義の口座が分かるものと、申請者の本人確認書類です。"
+       },
+       {
+        "type": "text",
+        "text": "申請の場所は市役所2階の6番窓口です。"
+       }
+      ],
+      "citations": {
+       "enabled": true
+      }
+     },
+     {
+      "type": "search_result",
+      "source": "DOC-10@v1",
+      "title": "水道の使用開始と中止",
+      "content": [
+       {
+        "type": "text",
+        "text": "水道を使い始めるときは、使い始める日の4日前までに水道課へ連絡してください。"
+       },
+       {
+        "type": "text",
+        "text": "連絡は電話またはウェブで受け付けます。立ち会いは必要ありません。"
+       },
+       {
+        "type": "text",
+        "text": "使用をやめるときも、やめる日の4日前までに連絡してください。"
+       }
+      ],
+      "citations": {
+       "enabled": true
+      }
+     },
+     {
+      "type": "search_result",
+      "source": "DOC-12@v1",
+      "title": "市役所の窓口の時間",
+      "content": [
+       {
+        "type": "text",
+        "text": "窓口の時間は、平日の午前8時45分から午後5時までです。"
+       },
+       {
+        "type": "text",
+        "text": "木曜日は午後7時まで、1番窓口と2番窓口を延長します。"
+       },
+       {
+        "type": "text",
+        "text": "第2土曜日は、午前9時から正午まで1番窓口を開けます。"
+       },
+       {
+        "type": "text",
+        "text": "祝日と12月29日から1月3日までは休みです。"
+       }
+      ],
+      "citations": {
+       "enabled": true
+      }
+     },
+     {
+      "type": "search_result",
+      "source": "DOC-05@v1",
+      "title": "住民票の写し",
+      "content": [
+       {
+        "type": "text",
+        "text": "住民票の写しの手数料は、窓口では1通350円です。"
+       },
+       {
+        "type": "text",
+        "text": "マイナンバーカードがある人は、コンビニエンスストアの端末でも取得できます。手数料は1通200円です。"
+       },
+       {
+        "type": "text",
+        "text": "コンビニエンスストアで取得できる時間は、午前6時30分から午後11時までです。"
+       },
+       {
+        "type": "text",
+        "text": "代理人が窓口で請求する場合は、委任状が必要です。"
+       }
+      ],
+      "citations": {
+       "enabled": true
+      }
+     },
+     {
+      "type": "text",
+      "text": "Next month my family of three moves here from another city. We have one child in primary school. What do we have to file, by when, and what do we bring?"
+     }
+    ]
+   }
+  ]
+ },
+ "response": {
+  "model": "claude-opus-5-6",
+  "content": [
+   {
+    "text": "You have two main filings at City Hall, plus a call about water.\n\n1. Moving-in notice, window 1, 1st floor. ",
+    "type": "text"
+   },
+   {
+    "citations": [
+     {
+      "cited_text": "市外から引っ越してきた人は、新しい住所に住み始めた日から14日以内に転入届を出してください。引っ越す前に届け出ることはできません。",
+      "end_block_index": 2,
+      "search_result_index": 0,
+      "source": "DOC-03@v1",
+      "start_block_index": 0,
+      "title": "転入届（市外から引っ越してきたとき）",
+      "type": "search_result_location"
+     }
+    ],
+    "text": "The deadline falls 14 days after you start living here, and early filing is not possible.",
+    "type": "text"
+   },
+   {
+    "text": " ",
+    "type": "text"
+   },
+   {
+    "citations": [
+     {
+      "cited_text": "必要なものは、前の市区町村が発行した転出証明書、窓口に来る人の本人確認書類、家族全員分のマイナンバーカード（持っている人のみ）です。",
+      "end_block_index": 3,
+      "search_result_index": 0,
+      "source": "DOC-03@v1",
+      "start_block_index": 2,
+      "title": "転入届（市外から引っ越してきたとき）",
+      "type": "search_result_location"
+     }
+    ],
+    "text": "Bring the moving-out certificate from your old city, ID for whoever comes, and any My Number cards the family holds.",
+    "type": "text"
+   },
+   {
+    "text": " ",
+    "type": "text"
+   },
+   {
+    "citations": [
+     {
+      "cited_text": "外国籍の人は、家族全員分の在留カードも必要です。",
+      "end_block_index": 4,
+      "search_result_index": 0,
+      "source": "DOC-03@v1",
+      "start_block_index": 3,
+      "title": "転入届（市外から引っ越してきたとき）",
+      "type": "search_result_location"
+     }
+    ],
+    "text": "Foreign nationals also bring everyone's residence cards.",
+    "type": "text"
+   },
+   {
+    "text": " ",
+    "type": "text"
+   },
+   {
+    "citations": [
+     {
+      "cited_text": "同じ世帯の人は、1人がまとめて届け出ることができます。",
+      "end_block_index": 6,
+      "search_result_index": 0,
+      "source": "DOC-03@v1",
+      "start_block_index": 5,
+      "title": "転入届（市外から引っ越してきたとき）",
+      "type": "search_result_location"
+     }
+    ],
+    "text": "One of you can file for all three.",
+    "type": "text"
+   },
+   {
+    "text": "\n\n2. Child allowance, window 6, 2nd floor. ",
+    "type": "text"
+   },
+   {
+    "citations": [
+     {
+      "cited_text": "転入した人は、前の住所の転出予定日の翌日から15日以内に申請してください。",
+      "end_block_index": 2,
+      "search_result_index": 2,
+      "source": "DOC-06@v1",
+      "start_block_index": 1,
+      "title": "児童手当",
+      "type": "search_result_location"
+     }
+    ],
+    "text": "You have 15 days, counted from the day after your planned move-out date.",
+    "type": "text"
+   },
+   {
+    "text": " ",
+    "type": "text"
+   },
+   {
+    "citations": [
+     {
+      "cited_text": "申請が遅れると、遅れた月の分は受け取れません。",
+      "end_block_index": 3,
+      "search_result_index": 2,
+      "source": "DOC-06@v1",
+      "start_block_index": 2,
+      "title": "児童手当",
+      "type": "search_result_location"
+     }
+    ],
+    "text": "Late filing costs you those months' payments.",
+    "type": "text"
+   },
+   {
+    "text": " ",
+    "type": "text"
+   },
+   {
+    "citations": [
+     {
+      "cited_text": "必要なものは、申請者名義の口座が分かるものと、申請者の本人確認書類です。",
+      "end_block_index": 4,
+      "search_result_index": 2,
+      "source": "DOC-06@v1",
+      "start_block_index": 3,
+      "title": "児童手当",
+      "type": "search_result_location"
+     }
+    ],
+    "text": "Bring the applicant's bank account details and ID.",
+    "type": "text"
+   },
+   {
+    "text": "\n\n3. Water. ",
+    "type": "text"
+   },
+   {
+    "citations": [
+     {
+      "cited_text": "水道を使い始めるときは、使い始める日の4日前までに水道課へ連絡してください。連絡は電話またはウェブで受け付けます。立ち会いは必要ありません。",
+      "end_block_index": 2,
+      "search_result_index": 3,
+      "source": "DOC-10@v1",
+      "start_block_index": 0,
+      "title": "水道の使用開始と中止",
+      "type": "search_result_location"
+     }
+    ],
+    "text": "Phone the water section or use the web at least 4 days before you need supply.",
+    "type": "text"
+   },
+   {
+    "text": "\n\nThe documents do not cover primary school transfer.",
+    "type": "text"
+   }
+  ],
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 2726,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "output_tokens": 405
+  },
+  "first_text_s": 0.664,
+  "total_s": 3.998,
+  "chunks": [
+   [
+    0.664,
+    "You have"
+   ],
+   [
+    0.711,
+    " two main"
+   ],
+   [
+    1.132,
+    " filings at"
+   ],
+   [
+    1.132,
+    " City Hall, pl"
+   ],
+   [
+    1.132,
+    "us a call"
+   ],
+   [
+    1.132,
+    " about"
+   ],
+   [
+    1.132,
+    " water.\n\n1. Moving"
+   ],
+   [
+    1.132,
+    "-in notice, window 1"
+   ],
+   [
+    1.132,
+    ","
+   ],
+   [
+    1.132,
+    " 1st floor. "
+   ],
+   [
+    1.263,
+    "The"
+   ],
+   [
+    1.311,
+    " deadline fal"
+   ],
+   [
+    1.592,
+    "ls 14 days after you start"
+   ],
+   [
+    1.592,
+    " living here"
+   ],
+   [
+    1.592,
+    ", and early filing is not poss"
+   ],
+   [
+    1.592,
+    "ible."
+   ],
+   [
+    1.592,
+    " "
+   ],
+   [
+    1.696,
+    "Bring the moving-out"
+   ],
+   [
+    1.744,
+    " certificate from your old"
+   ],
+   [
+    1.791,
+    " city, "
+   ],
+   [
+    1.839,
+    "ID for wh"
+   ],
+   [
+    1.887,
+    "oever comes,"
+   ],
+   [
+    1.934,
+    " and any"
+   ],
+   [
+    1.982,
+    " My Number c"
+   ],
+   [
+    2.033,
+    "ards the family hol"
+   ],
+   [
+    2.078,
+    "ds."
+   ],
+   [
+    2.127,
+    " "
+   ],
+   [
+    2.175,
+    "Fore"
+   ],
+   [
+    2.223,
+    "ign nationals also"
+   ],
+   [
+    2.321,
+    " bring everyone's"
+   ],
+   [
+    2.321,
+    " residence cards."
+   ],
+   [
+    2.393,
+    " "
+   ],
+   [
+    2.487,
+    "One of you can file for all"
+   ],
+   [
+    2.539,
+    " three."
+   ],
+   [
+    2.591,
+    "\n\n2. Child"
+   ],
+   [
+    2.643,
+    " allowance, window 6"
+   ],
+   [
+    2.695,
+    ", 2nd floor"
+   ],
+   [
+    2.747,
+    ". "
+   ],
+   [
+    2.798,
+    "You"
+   ],
+   [
+    2.839,
+    " have 15 days,"
+   ],
+   [
+    2.88,
+    " counted from the day after"
+   ],
+   [
+    2.929,
+    " your planned move-out date"
+   ],
+   [
+    2.978,
+    "."
+   ],
+   [
+    3.029,
+    " "
+   ],
+   [
+    3.127,
+    "Late filing costs you those"
+   ],
+   [
+    3.176,
+    " months' payments."
+   ],
+   [
+    3.226,
+    " "
+   ],
+   [
+    3.324,
+    "Bring the"
+   ],
+   [
+    3.373,
+    " applicant's bank account"
+   ],
+   [
+    3.417,
+    " details and ID."
+   ],
+   [
+    3.505,
+    "\n\n3. Water."
+   ],
+   [
+    3.548,
+    " "
+   ],
+   [
+    3.636,
+    "Ph"
+   ],
+   [
+    3.688,
+    "one the water section or use the"
+   ],
+   [
+    3.74,
+    " web at least 4 days"
+   ],
+   [
+    3.792,
+    " before you need supply."
+   ],
+   [
+    3.896,
+    "\n\nThe documents do not cover"
+   ],
+   [
+    3.948,
+    " primary school transfer."
+   ]
+  ]
+ }
+}

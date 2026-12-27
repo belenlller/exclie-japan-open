@@ -1,0 +1,6 @@
+.venv/
+out/
+my-runs/
+recordings/smoke/
+__pycache__/
+.DS_Store

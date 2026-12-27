@@ -1,0 +1,6 @@
+.venv/
+run/
+run-demo.log
+__pycache__/
+*.dcm
+.DS_Store

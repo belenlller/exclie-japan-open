@@ -1,0 +1,9 @@
+ia-sin-esperas
+Copyright 2026 Gustavo Morales
+
+Licensed under the Apache License, Version 2.0. The Exclie name and logo are not covered by this license.
+
+Replaying the recorded runs uses only the Python standard library. Repeating them with --live installs, separately:
+  anthropic, opentelemetry-api (Apache-2.0); httpx2, httpcore2, idna (BSD-3-Clause); pydantic, pydantic-core, jiter, anyio, h11,
+  docstring-parser, annotated-types, typing-inspection, truststore (MIT); sniffio (MIT OR Apache-2.0); typing-extensions (PSF-2.0).
+None of them is included here.

@@ -1,0 +1,34 @@
+[
+ {
+  "id": "FAQ-1",
+  "doc": "DOC-02",
+  "block": 0,
+  "asked_as": [
+   "燃やすごみの日はいつですか",
+   "燃やすごみの収集日は",
+   "When is burnable waste collected?",
+   "¿Qué días pasa la basura quemable?"
+  ],
+  "answer": {
+   "ja": "燃やすごみの収集日は火曜日と金曜日です。",
+   "en": "Burnable waste is collected on Tuesdays and Fridays.",
+   "es": "La basura quemable se recoge martes y viernes."
+  }
+ },
+ {
+  "id": "FAQ-2",
+  "doc": "DOC-05",
+  "block": 0,
+  "asked_as": [
+   "住民票の写しはいくらですか",
+   "住民票の手数料は",
+   "How much is a certificate of residence?",
+   "¿Cuánto cuesta la constancia de residencia?"
+  ],
+  "answer": {
+   "ja": "窓口では1通350円です。",
+   "en": "350 yen per copy at the counter.",
+   "es": "350 yenes por copia en ventanilla."
+  }
+ }
+]

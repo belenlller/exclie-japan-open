@@ -1,0 +1,14 @@
+datos-unidos
+Copyright 2026 Gustavo Morales
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+The name and logo "Exclie" are not part of this licence.
+
+Installed on demand, not included in this repository:
+- pydicom (MIT licence; contains parts under the GDCM BSD-style licence)
+- pynetdicom (MIT licence)
+Only for type checking while developing:
+- typescript (Apache License 2.0), @types/node (MIT licence)
+
+All patients, numbers, telephones, messages and images are invented by demo/generate.py and nodes/common.py.
+No public image collection is used or included.

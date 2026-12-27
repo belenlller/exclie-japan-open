@@ -1,0 +1,18 @@
+{
+  "notice": "EXAMPLE VALUES FOR A DEMONSTRATION. Not clinical limits. Do not use with patients.",
+  "limits": {
+    "hr":   { "warn": [50, 120], "critical": [35, 160] },
+    "spo2": { "warn": [92, 100], "critical": [82, 100] },
+    "rr":   { "warn": [10, 24],  "critical": [6, 36] }
+  },
+  "sustained_seconds": 120,
+  "repeats": { "times": 3, "within_seconds": 600 },
+  "sensor_off_seconds": 300,
+  "recovered_seconds": 120,
+  "ai_timeout_seconds": 8,
+  "levels": {
+    "critical":  { "ack_seconds": 60,  "remind_seconds": 300,  "chain": [["nurse", "doctor"], ["charge"], ["backup"]] },
+    "warning":   { "ack_seconds": 180, "remind_seconds": 1800, "chain": [["nurse"], ["charge"], ["doctor"]] },
+    "technical": { "ack_seconds": 600, "remind_seconds": 1800, "chain": [["nurse"], ["charge"]] }
+  }
+}

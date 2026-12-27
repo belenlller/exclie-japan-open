@@ -1,0 +1,6 @@
+{
+ "name": "Alex Ejemplo",
+ "lang": "es",
+ "cv": "Currículum\nNombre: Alex Ejemplo\nFecha de nacimiento: 14/02/1984 (42 años)\nSexo: masculino\nNacionalidad: mexicana\nEstado civil: casado\nFoto: [foto_p2.jpg]\n\nDe enero de 2014 a diciembre de 2021: sistema de radiología en PHP, con intercambio de imágenes DICOM.\nDe enero de 2017 a diciembre de 2021: mensajes HL7 entre el sistema de radiología y el expediente clínico.\nDe enero de 2022 a la fecha: servicios en Node.js para citas médicas.\nDe enero de 2022 a la fecha: base de datos PostgreSQL de los mismos servicios.\nCoordiné a un equipo de cuatro programadores de marzo de 2019 a diciembre de 2021.\nJaponés: JLPT N4 (julio de 2025).\n",
+ "note": "Nota de entrevista, 18 de noviembre de 2026\nExplicó con detalle cómo conectó dos equipos de imagen de fabricantes distintos por DICOM.\nUsa Docker en sus servicios actuales, sin decir desde cuándo.\n"
+}
